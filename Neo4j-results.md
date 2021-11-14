@@ -22,6 +22,28 @@ docker run -d --name neo4j-4cpu-8gmem -p 7474:7474 -p 7687:7687 -v /home/neo4j/d
 - 3847 ms
 
 
+## 创建主键约束
+
+```
+create constraint on (m:movie) assert m.id is unique;
+
+create constraint on (g:genre) assert g.id is unique;
+
+create constraint on (c:cast) assert c.id is unique;
+
+create constraint on (c:crew) assert c.id is unique;
+
+create constraint on (k:keyword) assert k.id is unique;
+
+create constraint on (c:company) assert c.id is unique;
+
+create constraint on (c:country) assert c.iso_3166_1 is unique;
+
+create constraint on (l:language) assert l.iso_639_1 is unique;
+
+create constraint on (u:user) assert u.userId is unique;
+```
+
 
 ### 采用merge语句（加主键）
 
@@ -99,8 +121,16 @@ using periodic commit 100000 load csv with headers from "file:///spoken_language
 - 73 ms
 - Added 133 nodes, Set 266 properties, Added 133 labels
 
-----
+#### user
 
+```
+using periodic commit 100000 load csv with headers from "file:///ratings_merged.csv" as line with line merge (:user {userId:COALESCE(line.userId, "none")});
+```
+
+-  294165 ms
+- Created 270554 nodes, Set 270554 properties, Added 270554 labels
+
+----
 ## 插入联系（100000 load csv)
 
 ### 不加主键，建联系非常慢（genres与movies需要花30分钟）
@@ -170,25 +200,13 @@ using periodic commit 100000 load csv with headers from "file:///spoken_language
 - 3576 ms
 - Created 53266 relationships, Set 53266 properties
 
-
-
-## 创建主键约束
+#### User && movies
 
 ```
-create constraint on (m:movie) assert m.id is unique;
-
-create constraint on (g:genre) assert g.id is unique;
-
-create constraint on (c:cast) assert c.id is unique;
-
-create constraint on (c:crew) assert c.id is unique;
-
-create constraint on (k:keyword) assert k.id is unique;
-
-create constraint on (c:company) assert c.id is unique;
-
-create constraint on (c:country) assert c.iso_3166_1 is unique;
-
-create constraint on (l:language) assert l.iso_639_1 is unique;
+using periodic commit 100000 load csv with headers from "file:///ratings_merged.csv" as line match (from:user {userId: line.userId}),(to:movie {id:line.movieId}) merge (from)-[r:RANK{rating:line.rating,timestamp:line.timestamp}]-(to);
 ```
+
+- 1212196 ms
+- Created 11437747 relationships, Set 22875494 properties
+
 
