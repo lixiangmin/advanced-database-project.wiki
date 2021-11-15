@@ -209,4 +209,327 @@ using periodic commit 100000 load csv with headers from "file:///ratings_merged.
 - 1212196 ms
 - Created 11437747 relationships, Set 22875494 properties
 
+## 查询节点
+
+### User
+
+```
+Match(u:user) Return u;
+```
+
+- 26ms
+- 270554 records
+
+### Movie
+
+```
+Match(m:movie) Return m;
+```
+
+- 25 ms
+- 45433 records
+
+### Language
+
+```
+Match(l:language) Return l;
+```
+
+- 24 ms
+- 133 records
+
+### Cast
+
+```
+Match(c:cast) Return c;
+```
+
+- 24 ms
+- 206136 records
+
+### Crew
+
+```
+Match(c:crew) Return c;
+```
+
+- 22 ms
+- 161571 records
+
+### Company
+
+```
+Match(c:company) Return c;
+```
+
+- 23 ms
+- 23692 records
+
+### Country
+
+```
+Match(c:country) Return c;
+```
+
+- 22 ms
+- 161 records
+
+### Genre
+
+```
+Match(g:genre) Return g;
+```
+
+- 21 ms
+- 20 records
+
+### Keyword
+
+```
+Match(k:keyword) Return k;
+```
+
+- 20 ms
+- 19954 records
+
+## 查询关系
+
+### User && Movie
+
+```
+MATCH (:user)-[r]->(:movie) RETURN r;
+```
+
+- 48 ms
+- 11437747 records
+
+### Crew && Movie
+
+```
+MATCH (:crew)-[r]->(:movie) RETURN r;
+```
+
+- 31 ms
+- 422798 records
+
+### Cast && Movie
+
+```
+MATCH (:cast)-[r]->(:movie) RETURN r;
+```
+
+- 30 ms
+- 560815 records
+
+### Keyword && Movie
+
+```
+MATCH (:keyword)-[r]->(:movie) RETURN r;
+```
+
+- 30 ms
+- 156600 records
+
+### Genre && Movie
+
+```
+MATCH (:movie)-[r]->(:genre) RETURN r;
+```
+
+- 28 ms
+- 91015 records
+
+### Language && Movie
+
+```
+MATCH (:movie)-[r]->(:language) RETURN r;
+```
+
+- 27 ms
+- 53266 records
+
+### Company && Movie
+
+```
+MATCH (:company)-[r]->(:movie) RETURN r;
+```
+
+- 30 ms
+- 70464 records
+
+### Country && Movie
+
+```
+MATCH (:country)-[r]->(:movie) RETURN r;
+```
+
+- 31 ms
+- 49368 records
+
+## 查询案例
+
+### 查找2000年之后上映的全部电影(单类节点的查询)
+
+```
+
+```
+
+### 查找所有的喜剧片（利用关系和节点的查询）
+
+```
+
+```
+
+### 查找平均评分4.0以上的电影（利用关系和节点并运算的查询）
+
+```
+
+```
+
+## 更新节点
+
+### User
+
+```
+Match(u:user) SET u +={testProperty:"测试"} Return u;
+```
+
+- 21 ms
+- Set 270554 properties
+
+```
+Match(u:user) REMOVE u.testProperty Return u;
+```
+
+- 21 ms
+- Set 270554 properties
+
+### Movie
+
+```
+Match(m:movie) SET m +={testProperty:"测试"} Return m;
+```
+
+- 18 ms
+- Set 45433 properties
+
+```
+Match(m:movie) REMOVE m.testProperty Return m;
+```
+
+- 19 ms
+- Set 270554 properties
+
+### Crew
+
+```
+Match(c:crew) SET c +={testProperty:"测试"} Return c;
+```
+
+- 17 ms
+- Set 161571 properties
+
+```
+Match(c:crew) REMOVE c.testProperty Return c;
+```
+
+- 17 ms
+- Set 161571 properties
+
+### Cast
+
+```
+Match(c:cast) SET c +={testProperty:"测试"} Return c;
+```
+
+- 17 ms
+- Set 206136 properties
+
+```
+Match(c:cast) REMOVE c.testProperty Return c;
+```
+
+- 16 ms
+- Set 206136 properties
+
+### Country
+
+```
+Match(c:country) SET c +={testProperty:"测试"} Return c;
+```
+
+- 16 ms
+- Set 161 properties
+
+```
+Match(c:country) REMOVE c.testProperty Return c;
+```
+
+- 17 ms
+- Set 161 properties
+
+### Company
+
+```
+Match(c:company) SET c +={testProperty:"测试"} Return c;
+```
+
+- 18 ms
+- Set 23692 properties
+
+```
+Match(c:company) REMOVE c.testProperty Return c;
+```
+
+- 21 ms
+- Set 23692 properties
+
+### Language
+
+```
+Match(l:language) SET l +={testProperty:"测试"} Return l;
+```
+
+- 17 ms
+- Set 133 properties
+
+```
+Match(l:language) REMOVE l.testProperty Return l;
+```
+
+- 16 ms
+- Set 133 properties
+
+### Genre
+
+```
+Match(g:genre) SET g +={testProperty:"测试"} Return g;
+```
+
+- 16 ms
+- Set 20 properties
+
+```
+Match(g:genre) REMOVE g.testProperty Return g;
+```
+
+- 16 ms
+- Set 20 properties
+
+### Keyword
+
+```
+Match(k:keyword) SET k +={testProperty:"测试"} Return k;
+```
+
+- 17 ms
+- Set 19954 properties
+
+```
+Match(k:keyword) REMOVE k.testProperty Return k;
+```
+
+- 19 ms
+- Set 19954 properties
+
 
