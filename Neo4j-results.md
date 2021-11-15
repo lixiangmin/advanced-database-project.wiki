@@ -396,14 +396,17 @@ match (m:movie)-[:BELONG_TO]->(g:genre) where g.name="Comedy" return distinct m;
 ### 查找平均评分4.0以上的电影（利用关系和节点并运算的查询[嵌套查询]）
 
 ```
-match (m:movie) with m match (:movie{id:m.id})<-[r:RANK]-(:user) with avg(toFloat(r.rating)) as a where a>4.0 return m;
+match (m:movie) with m match (:movie{id:m.id})<-[r:RANK]-(:user) with m, avg(toFloat(r.rating)) as a where a>4.0 return m;
 ```
-
+- 22362 ms
+- 210 records
 ### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
 
 ```
-match (g:genres)<-[:BELONG_TO]-(m:movie)<-[:Rank]-(:user{userId:'2'}) return distinct g;
+match (g:genre)<-[:BELONG_TO]-(m:movie)<-[:RANK]-(:user{userId:'2'}) return distinct g;
 ```
+- 12 ms
+- 17 records
 
 ## 更新节点
 
