@@ -3,10 +3,10 @@
 ## 数据库容器启动命令
 
 - 4核cpu
-- 8g内存
+- 4g内存（分配给neo4j)
 
 ```
-docker run -d --name neo4j-4cpu-8gmem -p 7474:7474 -p 7687:7687 -v /home/neo4j/data:/data -v /home/neo4j/logs:/logs -v /home/neo4j/conf:/var/lib/neo4j/conf -v /home/neo4j/import:/var/lib/neo4j/import --env NEO4J_AUTH=neo4j/123456 --env NEO4J_dbms_directories_import=import --cpus 4 --memory 8g  neo4j
+docker run -d --name neo4j-4cpu-8gmem -p 7474:7474 -p 7687:7687 -v /home/neo4j/data:/data -v /home/neo4j/logs:/logs -v /home/neo4j/conf:/var/lib/neo4j/conf -v /home/neo4j/import:/var/lib/neo4j/import --env NEO4J_AUTH=neo4j/123456 --env NEO4J_dbms_directories_import=import --env=NEO4J_dbms_memory_pagecache_size=4G --env=NEO4J_dbms_memory_heap_initial__size=2G --env=NEO4J_dbms_memory_heap_max__size=4G --cpus 4 --memory 8g  neo4j
 ```
 
 ## 插入结点（100000 load csv）
@@ -380,19 +380,25 @@ MATCH (:country)-[r]->(:movie) RETURN r;
 ### 查找2000年之后上映的全部电影(单类节点的查询)
 
 ```
-
+match (m:movie) where toInteger(SUBSTRING(m.release_data,0,4)) >= 2000 return m;
 ```
 
 ### 查找所有的喜剧片（利用关系和节点的查询）
 
 ```
-
+match (m:movie)-[:BelongsTo]->(g:genres) where g.name="Comedy" return distinct m;
 ```
 
 ### 查找平均评分4.0以上的电影（利用关系和节点并运算的查询）
 
 ```
+match (m:movie)<-[r:Rank]-(:user) where avg(toIntegre(r.rating))>4.0 return m;
+```
 
+### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
+
+```
+match (g:genres)<-[:BelongsTo]-(m:movie)<-[:Rank]-(:user{userId:'2'}) return distinct g;
 ```
 
 ## 更新节点
