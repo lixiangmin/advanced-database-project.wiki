@@ -209,6 +209,14 @@ using periodic commit 100000 load csv with headers from "file:///ratings_merged.
 - 1212196 ms
 - Created 11437747 relationships, Set 22875494 properties
 
+## 删除关联
+### 批量删除关系
+```
+MATCH p=()-[r:RANK]->() with r limit 1000000 delete r return count(r);
+```
+- 3707 ms
+- Deleted 1000000 relationships, started streaming 1 records in less than 1 ms and completed after 3707 ms.
+
 ## 查询节点
 
 ### User
@@ -365,6 +373,7 @@ MATCH (:country)-[r]->(:movie) RETURN r;
 
 - 31 ms
 - 49368 records
+
 
 ## 查询案例
 
