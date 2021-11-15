@@ -386,19 +386,19 @@ match (m:movie) where toInteger(SUBSTRING(m.release_data,0,4)) >= 2000 return m;
 ### 查找所有的喜剧片（利用关系和节点的查询）
 
 ```
-match (m:movie)-[:BelongsTo]->(g:genres) where g.name="Comedy" return distinct m;
+match (m:movie)-[:BELONG_TO]->(g:genres) where g.name="Comedy" return distinct m;
 ```
 
 ### 查找平均评分4.0以上的电影（利用关系和节点并运算的查询）
 
 ```
-match (m:movie)<-[r:Rank]-(:user) where avg(toIntegre(r.rating))>4.0 return m;
+match (m:movie)<-[r:RANK]-(:user) where avg(toIntegre(r.rating))>4.0 return m;
 ```
 
 ### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
 
 ```
-match (g:genres)<-[:BelongsTo]-(m:movie)<-[:Rank]-(:user{userId:'2'}) return distinct g;
+match (g:genres)<-[:BELONG_TO]-(m:movie)<-[:Rank]-(:user{userId:'2'}) return distinct g;
 ```
 
 ## 更新节点
