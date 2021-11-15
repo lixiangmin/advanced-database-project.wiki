@@ -206,8 +206,8 @@ using periodic commit 100000 load csv with headers from "file:///spoken_language
 using periodic commit 100000 load csv with headers from "file:///ratings_merged.csv" as line match (from:user {userId: line.userId}),(to:movie {id:line.movieId}) merge (from)-[r:RANK{rating:line.rating,timestamp:line.timestamp}]-(to);
 ```
 
-- 1212196 ms
-- Created 11437747 relationships, Set 22875494 properties
+- 1395389 ms
+- Created 11478253 relationships, Set 22956506 properties
 
 ## 删除关联
 ### 批量删除关系
@@ -380,19 +380,23 @@ MATCH (:country)-[r]->(:movie) RETURN r;
 ### 查找2000年之后上映的全部电影(单类节点的查询)
 
 ```
-match (m:movie) where toInteger(SUBSTRING(m.release_data,0,4)) >= 2000 return m;
+match (m:movie) where toInteger(SUBSTRING(m.release_date,0,4)) >= 2000 return m;
 ```
+- 16 ms
+- 23989 records
 
 ### 查找所有的喜剧片（利用关系和节点的查询）
 
 ```
-match (m:movie)-[:BELONG_TO]->(g:genres) where g.name="Comedy" return distinct m;
+match (m:movie)-[:BELONG_TO]->(g:genre) where g.name="Comedy" return distinct m;
 ```
+- 4ms
+- 13176 records
 
-### 查找平均评分4.0以上的电影（利用关系和节点并运算的查询）
+### 查找平均评分4.0以上的电影（利用关系和节点并运算的查询[嵌套查询]）
 
 ```
-match (m:movie)<-[r:RANK]-(:user) where avg(toIntegre(r.rating))>4.0 return m;
+match (m:movie) with m match (:movie{id:m.id})<-[r:RANK]-(:user) with avg(toFloat(r.rating)) as a where a>4.0 return m;
 ```
 
 ### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
