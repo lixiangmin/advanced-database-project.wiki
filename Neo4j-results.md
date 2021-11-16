@@ -555,14 +555,28 @@ match (g:genre)<-[:BELONG_TO]-(m:movie)<-[:RANK]-(:user{userId:'2'}) return dist
 - 17 records
 
 ### 出现次数最多的20个关键字所涉及的电影
+```
+match (k:keyword) with k match p=(k_small:keyword{id:k.id})-[d:DESCRIBE]->() with k_small, count(d) as key_count order by count(d) desc limit 20 match p=(:keyword{id:k_small.id})-[:DESCRIBE]->(m:movie) return distinct m;
+```
+- 16 ms
+- 11880 records
 
 ### 10部电影Id（。。。。。）中共同工作的crew信息
 
 ## 更新案例
 
-### 更新userId > 9246 的所有用户评分为5.0
+### 更新userId <= 23000 的所有用户评分为5.0
+```
+match p=(u:user)-[r:RANK]->() where toInteger(u.userId)<=23000 set r.rating="5.0" return r;
+```
+- ready to start consuming query after 1 ms, results consumed after another 1777 ms
+- Set 1017224 properties
 
 ## 删除案例
 
-### 删除userId > 9246 的所有用户评分
-
+### 删除userId <= 23000 的所有用户评分
+```
+match p=(u:user)-[r:RANK]->() where toInteger(u.userId)<=23000 delete r;
+```
+- ready to start consuming query after 3306 ms, results consumed after another 0 ms
+- Deleted 1017224 relationships
