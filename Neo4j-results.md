@@ -375,39 +375,6 @@ MATCH (:country)-[r]->(:movie) RETURN r;
 - 49368 records
 
 
-## 查询案例
-
-### 查找2000年之后上映的全部电影(单类节点的查询)
-
-```
-match (m:movie) where toInteger(SUBSTRING(m.release_date,0,4)) >= 2000 return m;
-```
-- 16 ms
-- 23989 records
-
-### 查找所有的喜剧片（利用关系和节点的查询）
-
-```
-match (m:movie)-[:BELONG_TO]->(g:genre) where g.name="Comedy" return distinct m;
-```
-- 4ms
-- 13176 records
-
-### 查找平均评分4.0以上的电影（利用关系和节点并运算的查询[嵌套查询]）
-
-```
-match (m:movie) with m match (:movie{id:m.id})<-[r:RANK]-(:user) with m, avg(toFloat(r.rating)) as a where a>4.0 return m;
-```
-- 22362 ms
-- 210 records
-### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
-
-```
-match (g:genre)<-[:BELONG_TO]-(m:movie)<-[:RANK]-(:user{userId:'2'}) return distinct g;
-```
-- 12 ms
-- 17 records
-
 ## 更新节点
 
 ### User
@@ -554,4 +521,48 @@ Match(k:keyword) REMOVE k.testProperty Return k;
 - 19 ms
 - Set 19954 properties
 
+## 查询案例
+
+### 查找2000年之后上映的全部电影(单类节点的查询)
+
+```
+match (m:movie) where toInteger(SUBSTRING(m.release_date,0,4)) >= 2000 return m;
+```
+- 16 ms
+- 23989 records
+
+### 查找所有的喜剧片（利用关系和节点的查询）
+
+```
+match (m:movie)-[:BELONG_TO]->(g:genre) where g.name="Comedy" return distinct m;
+```
+- 4ms
+- 13176 records
+
+### 查找平均评分4.0以上的电影（利用关系和节点并运算的查询[嵌套查询]）
+
+```
+match (m:movie) with m match (:movie{id:m.id})<-[r:RANK]-(:user) with m, avg(toFloat(r.rating)) as a where a>4.0 return m;
+```
+- 22362 ms
+- 210 records
+### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
+
+```
+match (g:genre)<-[:BELONG_TO]-(m:movie)<-[:RANK]-(:user{userId:'2'}) return distinct g;
+```
+- 12 ms
+- 17 records
+
+### 出现次数最多的20个关键字所涉及的电影
+
+### 10部电影Id（。。。。。）中共同工作的crew信息
+
+## 更新案例
+
+### 更新userId > xxx 的所有用户评分为5.0
+
+## 删除案例
+
+### 删除userId > xxx 的所有用户评分
 
