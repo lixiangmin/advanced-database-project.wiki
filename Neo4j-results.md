@@ -528,7 +528,7 @@ Match(k:keyword) REMOVE k.testProperty Return k;
 ```
 match (m:movie) where toInteger(SUBSTRING(m.release_date,0,4)) >= 2000 return m;
 ```
-- 16 ms
+- ready to start consuming query after 17 ms, results consumed after another 59 ms
 - 23989 records
 
 ### 查找所有的喜剧片（利用关系和节点的查询）
@@ -536,7 +536,7 @@ match (m:movie) where toInteger(SUBSTRING(m.release_date,0,4)) >= 2000 return m;
 ```
 match (m:movie)-[:BELONG_TO]->(g:genre) where g.name="Comedy" return distinct m;
 ```
-- 4ms
+- ready to start consuming query after 22 ms, results consumed after another 9 ms
 - 13176 records
 
 ### 查找平均评分4.0以上的电影（利用关系和节点并运算的查询[嵌套查询]）
@@ -544,24 +544,36 @@ match (m:movie)-[:BELONG_TO]->(g:genre) where g.name="Comedy" return distinct m;
 ```
 match (m:movie) with m match (:movie{id:m.id})<-[r:RANK]-(:user) with m, avg(toFloat(r.rating)) as a where a>4.0 return m;
 ```
-- 22362 ms
+- ready to start consuming query after 48 ms, results consumed after another 21228 ms
 - 210 records
 ### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
 
 ```
 match (g:genre)<-[:BELONG_TO]-(m:movie)<-[:RANK]-(:user{userId:'2'}) return distinct g;
 ```
-- 12 ms
+- ready to start consuming query after 2 ms, results consumed after another 1 ms
 - 17 records
 
 ### 出现次数最多的20个关键字所涉及的电影
 ```
 match (k:keyword) with k match p=(k_small:keyword{id:k.id})-[d:DESCRIBE]->() with k_small, count(d) as key_count order by count(d) desc limit 20 match p=(:keyword{id:k_small.id})-[:DESCRIBE]->(m:movie) return distinct m;
 ```
-- 16 ms
+- ready to start consuming query after 56 ms, results consumed after another 417 ms
 - 11880 records
 
-### 10部电影Id（。。。。。）中共同工作的crew信息
+### 10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
+```
+match (m:movie) where m.id in ['862','8844','15602','31357','11862','949','11860','45325','9091','710'] with m match p=(c:crew)-[:WORK_IN]->(:movie{id:m.id}) return c union match (m2:movie) where m2.id in ['862','8844','15602','31357','11862','949','11860','45325','9091','710'] with m2 match p=(c:crew)-[:WORK_IN]->(:movie{id:m2.id}) return c;
+```
+- ready to start consuming query after 1 ms, results consumed after another 5 ms
+- 306rows
+
+### 所有电影中工作的全部crew信息（union）
+```
+match (m:movie) with m match p=(c:crew)-[:WORK_IN]->(:movie{id:m.id}) return c union match (m2:movie) with m2 match p=(c:crew)-[:WORK_IN]->(:movie{id:m2.id}) return c;
+```
+- ready to start consuming query after 11 ms, results consumed after another 1684 ms
+- 157609 rows
 
 ## 更新案例
 
