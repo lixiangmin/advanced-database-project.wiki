@@ -1,0 +1,1 @@
+In this page we offer the evaluation of MongoDB, including CURD operations
