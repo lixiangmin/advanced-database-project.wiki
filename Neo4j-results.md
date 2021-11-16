@@ -560,9 +560,9 @@ match (g:genre)<-[:BELONG_TO]-(m:movie)<-[:RANK]-(:user{userId:'2'}) return dist
 
 ## 更新案例
 
-### 更新userId > xxx 的所有用户评分为5.0
+### 更新userId > 9246 的所有用户评分为5.0
 
 ## 删除案例
 
-### 删除userId > xxx 的所有用户评分
+### 删除userId > 9246 的所有用户评分
 
