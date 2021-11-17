@@ -225,8 +225,8 @@ MATCH p=()-[r:RANK]->() with r limit 1000000 delete r return count(r);
 Match(u:user) Return u;
 ```
 
-- 26ms
-- 270554 records
+- ready to start consuming query after 4 ms, results consumed after another 2 ms
+- 270896 records
 
 ### Movie
 
@@ -234,7 +234,7 @@ Match(u:user) Return u;
 Match(m:movie) Return m;
 ```
 
-- 25 ms
+- ready to start consuming query after 10 ms, results consumed after another 6 ms
 - 45433 records
 
 ### Language
@@ -243,7 +243,7 @@ Match(m:movie) Return m;
 Match(l:language) Return l;
 ```
 
-- 24 ms
+- ready to start consuming query after 8 ms, results consumed after another 1 ms
 - 133 records
 
 ### Cast
@@ -252,7 +252,7 @@ Match(l:language) Return l;
 Match(c:cast) Return c;
 ```
 
-- 24 ms
+- ready to start consuming query after 8 ms, results consumed after another 1 ms
 - 206136 records
 
 ### Crew
@@ -261,7 +261,7 @@ Match(c:cast) Return c;
 Match(c:crew) Return c;
 ```
 
-- 22 ms
+- ready to start consuming query after 11 ms, results consumed after another 3 ms
 - 161571 records
 
 ### Company
@@ -270,7 +270,7 @@ Match(c:crew) Return c;
 Match(c:company) Return c;
 ```
 
-- 23 ms
+- ready to start consuming query after 8 ms, results consumed after another 2 ms
 - 23692 records
 
 ### Country
@@ -279,7 +279,7 @@ Match(c:company) Return c;
 Match(c:country) Return c;
 ```
 
-- 22 ms
+- ready to start consuming query after 8 ms, results consumed after another 1 ms
 - 161 records
 
 ### Genre
@@ -288,7 +288,7 @@ Match(c:country) Return c;
 Match(g:genre) Return g;
 ```
 
-- 21 ms
+- ready to start consuming query after 10 ms, results consumed after another 1 ms
 - 20 records
 
 ### Keyword
@@ -297,7 +297,7 @@ Match(g:genre) Return g;
 Match(k:keyword) Return k;
 ```
 
-- 20 ms
+- ready to start consuming query after 8 ms, results consumed after another 3 ms
 - 19954 records
 
 ## 查询关系
@@ -308,7 +308,7 @@ Match(k:keyword) Return k;
 MATCH (:user)-[r]->(:movie) RETURN r;
 ```
 
-- 48 ms
+- ready to start consuming query after 13 ms, results consumed after another 1 ms
 - 11437747 records
 
 ### Crew && Movie
@@ -317,7 +317,7 @@ MATCH (:user)-[r]->(:movie) RETURN r;
 MATCH (:crew)-[r]->(:movie) RETURN r;
 ```
 
-- 31 ms
+- ready to start consuming query after 11 ms, results consumed after another 4 ms
 - 422798 records
 
 ### Cast && Movie
@@ -326,7 +326,7 @@ MATCH (:crew)-[r]->(:movie) RETURN r;
 MATCH (:cast)-[r]->(:movie) RETURN r;
 ```
 
-- 30 ms
+- ready to start consuming query after 11 ms, results consumed after another 3 ms
 - 560815 records
 
 ### Keyword && Movie
@@ -335,7 +335,7 @@ MATCH (:cast)-[r]->(:movie) RETURN r;
 MATCH (:keyword)-[r]->(:movie) RETURN r;
 ```
 
-- 30 ms
+- ready to start consuming query after 11 ms, results consumed after another 2 ms
 - 156600 records
 
 ### Genre && Movie
@@ -344,7 +344,7 @@ MATCH (:keyword)-[r]->(:movie) RETURN r;
 MATCH (:movie)-[r]->(:genre) RETURN r;
 ```
 
-- 28 ms
+- ready to start consuming query after 11 ms, results consumed after another 0 ms
 - 91015 records
 
 ### Language && Movie
@@ -353,7 +353,7 @@ MATCH (:movie)-[r]->(:genre) RETURN r;
 MATCH (:movie)-[r]->(:language) RETURN r;
 ```
 
-- 27 ms
+- ready to start consuming query after 11 ms, results consumed after another 1 ms
 - 53266 records
 
 ### Company && Movie
@@ -362,7 +362,7 @@ MATCH (:movie)-[r]->(:language) RETURN r;
 MATCH (:company)-[r]->(:movie) RETURN r;
 ```
 
-- 30 ms
+- ready to start consuming query after 13 ms, results consumed after another 2 ms
 - 70464 records
 
 ### Country && Movie
@@ -371,7 +371,7 @@ MATCH (:company)-[r]->(:movie) RETURN r;
 MATCH (:country)-[r]->(:movie) RETURN r;
 ```
 
-- 31 ms
+- ready to start consuming query after 12 ms, results consumed after another 1 ms
 - 49368 records
 
 
@@ -383,14 +383,14 @@ MATCH (:country)-[r]->(:movie) RETURN r;
 Match(u:user) SET u +={testProperty:"测试"} Return u;
 ```
 
-- 21 ms
+- ready to start consuming query after 21 ms, results consumed after another 9 ms
 - Set 270554 properties
 
 ```
 Match(u:user) REMOVE u.testProperty Return u;
 ```
 
-- 21 ms
+- ready to start consuming query after 19 ms, results consumed after another 6 ms
 - Set 270554 properties
 
 ### Movie
@@ -399,14 +399,14 @@ Match(u:user) REMOVE u.testProperty Return u;
 Match(m:movie) SET m +={testProperty:"测试"} Return m;
 ```
 
-- 18 ms
+- ready to start consuming query after 10 ms, results consumed after another 8 ms
 - Set 45433 properties
 
 ```
 Match(m:movie) REMOVE m.testProperty Return m;
 ```
 
-- 19 ms
+- ready to start consuming query after 12 ms, results consumed after another 7 ms
 - Set 270554 properties
 
 ### Crew
@@ -415,14 +415,14 @@ Match(m:movie) REMOVE m.testProperty Return m;
 Match(c:crew) SET c +={testProperty:"测试"} Return c;
 ```
 
-- 17 ms
+- ready to start consuming query after 11 ms, results consumed after another 7 ms
 - Set 161571 properties
 
 ```
 Match(c:crew) REMOVE c.testProperty Return c;
 ```
 
-- 17 ms
+- ready to start consuming query after 10 ms, results consumed after another 6 ms
 - Set 161571 properties
 
 ### Cast
@@ -431,14 +431,14 @@ Match(c:crew) REMOVE c.testProperty Return c;
 Match(c:cast) SET c +={testProperty:"测试"} Return c;
 ```
 
-- 17 ms
+- ready to start consuming query after 11 ms, results consumed after another 1 ms
 - Set 206136 properties
 
 ```
 Match(c:cast) REMOVE c.testProperty Return c;
 ```
 
-- 16 ms
+- ready to start consuming query after 10 ms, results consumed after another 1 ms
 - Set 206136 properties
 
 ### Country
@@ -447,14 +447,14 @@ Match(c:cast) REMOVE c.testProperty Return c;
 Match(c:country) SET c +={testProperty:"测试"} Return c;
 ```
 
-- 16 ms
+- ready to start consuming query after 12 ms, results consumed after another 2 ms
 - Set 161 properties
 
 ```
 Match(c:country) REMOVE c.testProperty Return c;
 ```
 
-- 17 ms
+- ready to start consuming query after 11 ms, results consumed after another 1 ms
 - Set 161 properties
 
 ### Company
@@ -463,14 +463,14 @@ Match(c:country) REMOVE c.testProperty Return c;
 Match(c:company) SET c +={testProperty:"测试"} Return c;
 ```
 
-- 18 ms
+- ready to start consuming query after 11 ms, results consumed after another 6 ms
 - Set 23692 properties
 
 ```
 Match(c:company) REMOVE c.testProperty Return c;
 ```
 
-- 21 ms
+- ready to start consuming query after 11 ms, results consumed after another 4 ms
 - Set 23692 properties
 
 ### Language
@@ -479,14 +479,14 @@ Match(c:company) REMOVE c.testProperty Return c;
 Match(l:language) SET l +={testProperty:"测试"} Return l;
 ```
 
-- 17 ms
+- ready to start consuming query after 11 ms, results consumed after another 2 ms
 - Set 133 properties
 
 ```
 Match(l:language) REMOVE l.testProperty Return l;
 ```
 
-- 16 ms
+- ready to start consuming query after 10 ms, results consumed after another 1 ms
 - Set 133 properties
 
 ### Genre
@@ -495,14 +495,14 @@ Match(l:language) REMOVE l.testProperty Return l;
 Match(g:genre) SET g +={testProperty:"测试"} Return g;
 ```
 
-- 16 ms
+- ready to start consuming query after 10 ms, results consumed after another 1 ms
 - Set 20 properties
 
 ```
 Match(g:genre) REMOVE g.testProperty Return g;
 ```
 
-- 16 ms
+- ready to start consuming query after 10 ms, results consumed after another 0 ms
 - Set 20 properties
 
 ### Keyword
@@ -511,14 +511,14 @@ Match(g:genre) REMOVE g.testProperty Return g;
 Match(k:keyword) SET k +={testProperty:"测试"} Return k;
 ```
 
-- 17 ms
+- ready to start consuming query after 10 ms, results consumed after another 8 ms
 - Set 19954 properties
 
 ```
 Match(k:keyword) REMOVE k.testProperty Return k;
 ```
 
-- 19 ms
+- ready to start consuming query after 10 ms, results consumed after another 6 ms
 - Set 19954 properties
 
 ## 查询案例
@@ -567,6 +567,14 @@ match (m:movie) where m.id in ['862','8844','15602','31357','11862','949','11860
 ```
 - ready to start consuming query after 1 ms, results consumed after another 5 ms
 - 306rows
+
+### 10部电影Id[63, 2107, 2610, 6471, 8388, 9442, 11353, 11584, 15159, 82675] 中，都作为crew参与的人员名单(intersect)
+
+```
+
+```
+- 
+-
 
 ### 所有电影中工作的全部crew信息（union）
 ```
