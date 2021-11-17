@@ -571,10 +571,10 @@ match (m:movie) where m.id in ['862','8844','15602','31357','11862','949','11860
 ### 10部电影Id[63, 2107, 2610, 6471, 8388, 9442, 11353, 11584, 15159, 82675] 中，都作为crew参与的人员名单(intersect)
 
 ```
-
+match (m:movie) where m.id in ['63','2107','2610','6471','8388','9442','11353','11584','15159','82675'] with m match p=(c1:crew)-[:WORK_IN]->(:movie{id:m.id}) with m,c1 match (m1:movie) where m1.id in ['63','2107','2610','6471','8388','9442','11353','11584','15159','82675'] with m,c1,m1 match p1=(c2:crew)-[:WORK_IN]->(:movie{id:m1.id}) where m.id<>m1.id and c1.id=c2.id with c1,count(c1) as num  Where num =72 return c1;
 ```
-- 
--
+- ready to start consuming query after 23 ms, results consumed after another 6 ms
+- (:crew {gender: "2", credit_id: "52fe4336c3a36847f8042d9f", name: "Steve Martin", profile_path: "/rI2EMvkfKKPKa5z0nM2pFVBtUyO.jpg", id: "67773", job: "Screenplay", department: "Writing"})
 
 ### 所有电影中工作的全部crew信息（union）
 ```
