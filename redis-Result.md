@@ -117,7 +117,7 @@ def csv2redis_movies_metadata(csv_path):
 ```
 
 + 插入条数：45434
-+ 花费时间：2s
++ 花费时间：2.01258255s
 
 ### ratings
 ```python
@@ -136,7 +136,7 @@ def csv2redis_rating(csv_path):
 ```
 
 + 插入条数：26024289
-+ 花费时间：203s
++ 花费时间：203.01258255ss
 
 ### keywords
 ```python
