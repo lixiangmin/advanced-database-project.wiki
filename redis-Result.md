@@ -89,6 +89,74 @@ docker exec -it redis redis-cli
 [2.39157941s] add_to_redis_list(1000000) -> 'Finish' | avg_latency_ms = 0.00000239s | QPS = 418133.72140781s
 ```
 与benchmark得出的测试结果相比，使用python测出的性能是略低的，但应该与python和随机生成数据有关。
-## 读取电影数据库性能
+## 读取电影csv数据
+### 计时函数
+```python
+def clock(func):
+    def clocked(*args, **kwargs):
+        t0 = timeit.default_timer()
+        result = func(*args, **kwargs)
+        elapsed = timeit.default_timer() - t0
+        name = func.__name__
+        arg_str = ', '.join(repr(arg) for arg in args)
+        print('[%0.8fs] %s(%s) -> %r' % (elapsed, name, arg_str, result))
+        return result
+    return clocked
+```
+### movies_metadata
+```python
+@clock
+def csv2redis_movies_metadata(csv_path):
+    r = redis.StrictRedis(host='127.0.0.1', port='6379')
+    csv_file = csv.DictReader(open(csv_path, 'r', encoding='utf-8', ))
+    pipe = r.pipeline(transaction=False)
+    for row in tqdm(csv_file):
+        id = row['id']
+        for key, value in row.items():
+            pipe.hset(str(id), str(key), str(value))
+```
+
++ 插入条数：45434
++ 花费时间：2s
+
+### ratings
+```python
+@clock
+def csv2redis_rating(csv_path):
+    r = redis.StrictRedis(host='127.0.0.1', port='6379')
+    csv_file = csv.DictReader(open(csv_path, 'r', encoding='utf-8', ))
+    pipe = r.pipeline(transaction=False)
+    for row in tqdm(csv_file):
+        use_id = row['userId']
+        movieId = row['movieId']
+        rating = row['rating']
+        timestamp = row['userId']
+        json_data = [{'rating': rating, 'userId': timestamp}]
+        pipe.hset(use_id + '_ratings', movieId, json.dumps(json_data))
+```
+
++ 插入条数：26024289
++ 花费时间：203s
+
+### keywords
+```python
+```
+
++ 插入条数
++ 查询时间
+
+### credits
+```python
+```
+
++ 插入条数 45476
++ 查询时间 3.07178995s
+
+### links
+```python
+```
+
++ 插入条数
++ 查询时间
 
 ## 查询案例
