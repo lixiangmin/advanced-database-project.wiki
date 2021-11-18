@@ -140,13 +140,29 @@ def csv2redis_rating(csv_path):
 
 ### keywords
 ```python
+# 只聚焦于存储，csv2redis_keywords实现合理的数据结构，但时间较长
+def csv2redis_keywords_raw(csv_path):
+    r = redis.StrictRedis(host='127.0.0.1', port='6379')
+    csv_file = csv.DictReader(open(csv_path, 'r', encoding='utf-8', ))
+    pipe = r.pipeline(transaction=False)
+    for row in tqdm(csv_file):
+        pipe.set(row['id'] + '_kw', row['keywords'])
 ```
 
-+ 插入条数
-+ 查询时间
++ 插入条数 46419
++ 查询时间 0.27859579s
 
 ### credits
 ```python
+# 只聚焦于如何存，csv2redis_credits实现合理的数据结构，但时间较长
+@clock
+def csv2redis_credits_raw(csv_path):
+    r = redis.StrictRedis(host='127.0.0.1', port='6379')
+    csv_file = csv.DictReader(open(csv_path, 'r', encoding='utf-8', ))
+    pipe = r.pipeline(transaction=False)
+    for row in tqdm(csv_file):
+        pipe.set(row['id'] + '_cast', row['cast'])
+        pipe.set(row['id'] + '_crew', row['crew'])
 ```
 
 + 插入条数 45476
@@ -154,9 +170,21 @@ def csv2redis_rating(csv_path):
 
 ### links
 ```python
+# 表名：links
+@clock
+def csv2redis_links(csv_path):
+    r = redis.StrictRedis(host='127.0.0.1', port='6379')
+    csv_file = csv.DictReader(open(csv_path, 'r', encoding='utf-8', ))
+    pipe = r.pipeline(transaction=False)
+    for row in tqdm(csv_file):
+        movieId = row['movieId']
+        imdbId = row['imdbId']
+        tmdbId = row['tmdbId']
+        json_data = [{'imdbId': imdbId, 'tmdbId': tmdbId}]
+        pipe.set(movieId + '_links', json.dumps(json_data))
 ```
 
-+ 插入条数
-+ 查询时间
++ 插入条数 45843
++ 查询时间 0.40573340s
 
 ## 查询案例
