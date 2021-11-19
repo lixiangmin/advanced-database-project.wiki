@@ -190,19 +190,25 @@ def csv2redis_links(csv_path):
 ## 查询案例
 redis作为一种哈希表存储的数据库，其对于电影信息这些数据表中关系的保留是十分有限的，即便是设计精妙的结构，一个redis数据库也只能支持几种特定的查询。redis数据库提出的本意并不是在复杂查询等关系型数据库擅长的领域与其他数据库竞争，而是利用其使用内存的性质，在一些需要快速存储读取关键信息的场合，突破传统数据库被硬盘读写瓶颈限制。下列各种查询，均需要额外设计redis表。
 ### 查找2000年之后上映的全部电影(单类节点的查询)
-
++ key = 'movie_year'
++ value = ordered_set{{movieId1,year},{movieId2,year},{movieId3,year}...}
+```
+127.0.0.1:6379>ZRANGEBYSCORE movie_year 2000 +inf  
+```
 23989 records
 ### 查找所有的喜剧片（利用关系和节点的查询）
-match (m:movie)-[:BELONG_TO]->(g:genre) where g.name="Comedy" return distinct m;
-ready to start consuming query after 22 ms, results consumed after another 9 ms
++ key = $(type)+'movie_type'
++ value = set{movieId1,movieId2,movieId3...}
+```
+127.0.0.1:6379>SMEMBERS comody
+```
 13176 records
 
 ### 查找平均评分4.0以上的电影（利用关系和节点并运算的查询[嵌套查询]）
 redis无法实现
 
 ### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
-match (g:genre)<-[:BELONG_TO]-(m:movie)<-[:RANK]-(:user{userId:'2'}) return distinct g;
-ready to start consuming query after 2 ms, results consumed after another 1 ms
+TODO
 17 records
 ### 出现次数最多的20个关键字所涉及的电影
 存储结构
@@ -214,11 +220,11 @@ ready to start consuming query after 2 ms, results consumed after another 1 ms
 11880 records
 ### 10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
 存储结构
-+ key = id+'_crew'
++ key = $(id)+'_crew'
 + value = set(crewid1,crewid2,...crewidN)
 检索语句
 ```
-127.0.0.1:6379> sinter 862_crew 8844_crew 15602_crew 31357_crew 11862_crew 949_crew 11860_crew 45325_crew 9091_crew 710_crew
+127.0.0.1:6379> SINTER 862_crew 8844_crew 15602_crew 31357_crew 11862_crew 949_crew 11860_crew 45325_crew 9091_crew 710_crew
 ```
 ### 所有电影中工作的全部crew信息（union）
 match (m:movie) with m match p=(c:crew)-[:WORK_IN]->(:movie{id:m.id}) return c union match (m2:movie) with m2 match p=(c:crew)-[:WORK_IN]->(:movie{id:m2.id}) return c;
