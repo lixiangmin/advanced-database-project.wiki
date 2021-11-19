@@ -221,14 +221,28 @@ TODO
 ### 10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
 存储结构
 + key = $(id)+'_crew'
-+ value = set(crewid1,crewid2,...crewidN)
++ value = set{crewid1,crewid2,...crewidN}
 检索语句
 ```
 127.0.0.1:6379> SINTER 862_crew 8844_crew 15602_crew 31357_crew 11862_crew 949_crew 11860_crew 45325_crew 9091_crew 710_crew
 ```
 ### 所有电影中工作的全部crew信息（union）
-match (m:movie) with m match p=(c:crew)-[:WORK_IN]->(:movie{id:m.id}) return c union match (m2:movie) with m2 match p=(c:crew)-[:WORK_IN]->(:movie{id:m2.id}) return c;
-ready to start consuming query after 11 ms, results consumed after another 1684 ms
+需要分两步：得到所有电影的Id并分步求并集，redis本身提供的查询语言无法实现，需要借助python
+table1
++ key = 'movie'
++ value = hash_set{{movie_id -> movie_name},{movie_id -> movie_name},...}
+table2
++ key = $(id)+'_crew'
++ value = set{crewid1,crewid2,...crewidN}
+```python
+@clock
+def get_all_crew():
+    r = redis.StrictRedis(host='127.0.0.1', port='6379')
+    id_list = r.hkeys('myhash') # 得到电影Id
+    id_list_temp = [id+'_crew' for id in id_list] #转换成table2格式的key
+    print(r.sunion(id_list_temp))
+```
+
 157609 rows
 
 ## 更新案例
