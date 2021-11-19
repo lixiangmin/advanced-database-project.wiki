@@ -211,12 +211,20 @@ redis无法实现
 ### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
 table1:
 + key = ${user_id}+'_love_genre'
-+ value = hash{{key1 -> info1,info2,infor3(love_genre)},{movieId2,count2},{movieId3,count3}...}
++ value = list[genre_id1,genre_id2,genre_id3,genre_id4...]
 
 table2:
-+ key = 'movie_keyword_number'
-+ value = ordered_set{{movieId1,count1},{movieId2,count2},{movieId3,count3}...}
-TODO
++ key = 'genre_info'
++ value = hash{{genre_id -> genre},{genre_id -> genre},{genre_id -> genre}...}
+
+```python
+@clock
+def get_genre(id):
+    r = redis.StrictRedis(host='127.0.0.1', port='6379')
+    id_list = r.lrange(id + '_love_genre', 0, -1)
+    return r.hmget('genre_info', id_list)
+```
+
 17 records
 ### 出现次数最多的20个关键字所涉及的电影
 table:
