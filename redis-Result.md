@@ -190,6 +190,7 @@ def csv2redis_links(csv_path):
 ## 查询案例
 redis作为一种哈希表存储的数据库，其对于电影信息这些数据表中关系的保留是十分有限的，即便是设计精妙的结构，一个redis数据库也只能支持几种特定的查询。redis数据库提出的本意并不是在复杂查询等关系型数据库擅长的领域与其他数据库竞争，而是利用其使用内存的性质，在一些需要快速存储读取关键信息的场合，突破传统数据库被硬盘读写瓶颈限制。下列各种查询，均需要额外设计redis表。
 ### 查找2000年之后上映的全部电影(单类节点的查询)
+table:
 + key = 'movie_year'
 + value = ordered_set{{movieId1,year},{movieId2,year},{movieId3,year}...}
 ```
@@ -197,7 +198,7 @@ redis作为一种哈希表存储的数据库，其对于电影信息这些数据
 ```
 23989 records
 ### 查找所有的喜剧片（利用关系和节点的查询）
-+ key = $(type)+'movie_type'
++ key = ${type}+'movie_type'
 + value = set{movieId1,movieId2,movieId3...}
 ```
 127.0.0.1:6379>SMEMBERS comody
@@ -208,12 +209,19 @@ redis作为一种哈希表存储的数据库，其对于电影信息这些数据
 redis无法实现
 
 ### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
+table1:
++ key = ${user_id}+'_love_genre'
++ value = hash{{key1 -> info1,info2,infor3(love_genre)},{movieId2,count2},{movieId3,count3}...}
+
+table2:
++ key = 'movie_keyword_number'
++ value = ordered_set{{movieId1,count1},{movieId2,count2},{movieId3,count3}...}
 TODO
 17 records
 ### 出现次数最多的20个关键字所涉及的电影
-存储结构
+table:
 + key = 'movie_keyword_number'
-+ value = ordered_set({movieId1,count1},{movieId2,count2},{movieId3,count3}...)
++ value = ordered_set{{movieId1,count1},{movieId2,count2},{movieId3,count3}...}
 ```
 127.0.0.1:6379> ZRANGE movie_keyword_number 0 20
 ```
@@ -228,10 +236,14 @@ TODO
 ```
 ### 所有电影中工作的全部crew信息（union）
 需要分两步：得到所有电影的Id并分步求并集，redis本身提供的查询语言无法实现，需要借助python
-table1
+
+table1:
+
 + key = 'movie'
-+ value = hash_set{{movie_id -> movie_name},{movie_id -> movie_name},...}
-table2
++ value = hash{{movie_id -> movie_name},{movie_id -> movie_name},...}
+
+table2:
+
 + key = $(id)+'_crew'
 + value = set{crewid1,crewid2,...crewidN}
 ```python
@@ -240,16 +252,61 @@ def get_all_crew():
     r = redis.StrictRedis(host='127.0.0.1', port='6379')
     id_list = r.hkeys('myhash') # 得到电影Id
     id_list_temp = [id+'_crew' for id in id_list] #转换成table2格式的key
-    print(r.sunion(id_list_temp))
+    return r.sunion(id_list_temp)
 ```
 
 157609 rows
 
 ## 更新案例
-
 ### 更新userId <= 23000 的所有用户评分为5.0
-ready to start consuming query after 1 ms, results consumed after another 1777 ms
+
+先得到所有userId<=23000的集合，在遍历更新每一条数据
+
+table1:
+
++ key = ${user_id}+'_ratings'
++ value = hash_set{{movie_id -> ratings},{movie_id -> ratings},...}
+
+table2:
+
++ key = 'user_id'
++ value = ordered_set{{userId,userId},{userId,userId},{userId,userId}...}
+
+```python
+@clock
+def update():
+    r = redis.StrictRedis(host='127.0.0.1', port='6379')
+    id_list = r.zrangebyscore("user_id", 0, 23000)
+    for id in id_list:
+        ratings = r.hkeys(id + '_ratings')
+        for rating in ratings:
+            r.hset(id + '_ratings', rating, 5.0)
+    return
+```
 Set 1017224 properties
-删除案例
-删除userId <= 23000 的所有用户评分
+
+## 删除案例
+### 删除userId <= 23000 的所有用户评分
+
+先得到所有userId<=23000的集合，在遍历删除每一个`${user_id}+'_ratings'`表
+
+table1:
+
++ key = ${user_id}+'_ratings'
++ value = hash_set{{movie_id -> ratings},{movie_id -> ratings},...}
+
+table2:
+
++ key = 'user_id'
++ value = ordered_set{{userId,userId},{userId,userId},{userId,userId}...}
+
+```python
+@clock
+def delete():
+    r = redis.StrictRedis(host='127.0.0.1', port='6379')
+    id_list = r.zrangebyscore("user_id", 0, 23000)
+    for id in id_list:
+        ratings = r.delete(id + '_ratings')
+    return
+```
 Deleted 1017224 relationships
