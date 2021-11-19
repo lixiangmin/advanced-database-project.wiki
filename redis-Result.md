@@ -196,27 +196,30 @@ redis作为一种哈希表存储的数据库，其对于电影信息这些数据
 match (m:movie)-[:BELONG_TO]->(g:genre) where g.name="Comedy" return distinct m;
 ready to start consuming query after 22 ms, results consumed after another 9 ms
 13176 records
+
 ### 查找平均评分4.0以上的电影（利用关系和节点并运算的查询[嵌套查询]）
-match (m:movie) with m match (:movie{id:m.id})<-[r:RANK]-(:user) with m, avg(toFloat(r.rating)) as a where a>4.0 return m;
-ready to start consuming query after 48 ms, results consumed after another 21228 ms
-210 records
+redis无法实现
+
 ### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
 match (g:genre)<-[:BELONG_TO]-(m:movie)<-[:RANK]-(:user{userId:'2'}) return distinct g;
 ready to start consuming query after 2 ms, results consumed after another 1 ms
 17 records
 ### 出现次数最多的20个关键字所涉及的电影
-match (k:keyword) with k match p=(k_small:keyword{id:k.id})-[d:DESCRIBE]->() with k_small, count(d) as key_count order by count(d) desc limit 20 match p=(:keyword{id:k_small.id})-[:DESCRIBE]->(m:movie) return distinct m;
-ready to start consuming query after 56 ms, results consumed after another 417 ms
+存储结构
++ key = 'movie_keyword_number'
++ value = ordered_set({movieId1,count1},{movieId2,count2},{movieId3,count3}...)
+```
+127.0.0.1:6379> ZRANGE movie_keyword_number 0 20
+```
 11880 records
 ### 10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
-match (m:movie) where m.id in ['862','8844','15602','31357','11862','949','11860','45325','9091','710'] with m match p=(c:crew)-[:WORK_IN]->(:movie{id:m.id}) return c union match (m2:movie) where m2.id in ['862','8844','15602','31357','11862','949','11860','45325','9091','710'] with m2 match p=(c:crew)-[:WORK_IN]->(:movie{id:m2.id}) return c;
-ready to start consuming query after 1 ms, results consumed after another 5 ms
-306rows
-10部电影Id[63, 2107, 2610, 6471, 8388, 9442, 11353, 11584, 15159, 82675] 中，都作为crew参与的人员名单(intersect)
-match (m:movie) where m.id in ['63','2107','2610','6471','8388','9442','11353','11584','15159','82675'] with m match p=(c1:crew)-[:WORK_IN]->(:movie{id:m.id}) with m,c1 match (m1:movie) where m1.id in ['63','2107','2610','6471','8388','9442','11353','11584','15159','82675'] with m,c1,m1 match p1=(c2:crew)-[:WORK_IN]->(:movie{id:m1.id}) where m.id<>m1.id and c1.id=c2.id with c1,count(c1) as num  Where num =72 return c1;
-结果
-(:crew {gender: "2", credit_id: "52fe4336c3a36847f8042d9f", name: "Steve Martin", profile_path: "/rI2EMvkfKKPKa5z0nM2pFVBtUyO.jpg", id: "67773", job: "Screenplay", department: "Writing"})
-ready to start consuming query after 23 ms, results consumed after another 6 ms
+存储结构
++ key = id+'_crew'
++ value = set(crewid1,crewid2,...crewidN)
+检索语句
+```
+127.0.0.1:6379> sinter 862_crew 8844_crew 15602_crew 31357_crew 11862_crew 949_crew 11860_crew 45325_crew 9091_crew 710_crew
+```
 ### 所有电影中工作的全部crew信息（union）
 match (m:movie) with m match p=(c:crew)-[:WORK_IN]->(:movie{id:m.id}) return c union match (m2:movie) with m2 match p=(c:crew)-[:WORK_IN]->(:movie{id:m2.id}) return c;
 ready to start consuming query after 11 ms, results consumed after another 1684 ms
