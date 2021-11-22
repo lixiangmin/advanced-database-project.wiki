@@ -25,6 +25,9 @@ db.movies_metadata.find({"release_date" : {$gte:ISODate('2000-01-01T00:00:00Z')}
 
 # return the results count: 23989
 db.movies_metadata.find({"release_date" : {$gte:ISODate('2000-01-01T00:00:00Z')}}).count()
+
+# return the time cost: 50 ms
+db.movies_metadata.find({"release_date" : {$gte:ISODate('2000-01-01T00:00:00Z')}}).explain("executionStats")
 ```
 
 ### Select all comedies
