@@ -13,7 +13,19 @@ docker run -itd --name mongo -p 27017:27017 --cpus 4 --memory 8g mongo
 
 # Evaluation
 
-### 查找2000年之后上映的全部电影(单类节点的查询)
+### Selects movie released after 2020
+i.e.,查找2000年之后上映的全部电影
+```
+# swtich DB
+use full_movie_lens
+
+# return beautified results
+db.movies_metadata.find({"release_date" : {$gte:ISODate('2000-01-01T00:00:00Z')}}).pretty()
+
+# return the results count: 23989
+db.movies_metadata.find({"release_date" : {$gte:ISODate('2000-01-01T00:00:00Z')}}).count()
+```
+
 ### 查找所有的喜剧片（利用关系和节点的查询）
 ### 查找平均评分4.0以上的电影（利用关系和节点并运算的查询[嵌套查询]）
 ### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
