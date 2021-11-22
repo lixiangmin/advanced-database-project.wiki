@@ -1,5 +1,8 @@
 On this page, we offer the performance evaluation of MongoDB, including CURD operation.
 
+# Environment
+
+
 # Configuration
 We use Docker for MongoDB deployment and evaluation with the configuration of 4 core CPU and 4GB memory.
 To deploy the MongoDB container, run the following commands in the shell:
@@ -32,6 +35,25 @@ db.movies_metadata.find({"release_date" : {$gte:ISODate('2000-01-01T00:00:00Z')}
 
 ### Select all comedies
 i.e., 查找所有的喜剧片
+```
+# return beautified results
+db.movies_metadata.find({"genres":{
+        "id": 35,
+        "name": "Comedy"
+    }}).pretty()
+
+# return the results count: 13176
+db.movies_metadata.find({"genres":{
+        "id": 35,
+        "name": "Comedy"
+    }}).pretty()
+
+# return the time cost: 48 ms
+db.movies_metadata.find({"genres":{
+        "id": 35,
+        "name": "Comedy"
+    }}).explain("executionStats")
+```
 
 ### 查找平均评分4.0以上的电影（利用关系和节点并运算的查询[嵌套查询]）
 ### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
