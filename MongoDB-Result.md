@@ -7,6 +7,10 @@ To deploy the MongoDB container, run the following commands in the shell:
 ```
 docker pull mongo
 docker run -itd --name mongo -p 27017:27017 --cpus 4 --memory 8g mongo
+docker exec -it mongo mongo admin
+
+# swtich DB
+use full_movie_lens
 ```
 
 
@@ -16,9 +20,6 @@ docker run -itd --name mongo -p 27017:27017 --cpus 4 --memory 8g mongo
 ### Selects movie released after 2020
 i.e.,查找2000年之后上映的全部电影
 ```
-# swtich DB
-use full_movie_lens
-
 # return beautified results
 db.movies_metadata.find({"release_date" : {$gte:ISODate('2000-01-01T00:00:00Z')}}).pretty()
 
