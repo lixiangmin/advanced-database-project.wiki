@@ -5,8 +5,8 @@ We use Docker for MongoDB deployment and evaluation with the configuration of 4 
 To deploy the MongoDB container, run the following commands in the shell:
 
 ```
-docker pull
-docker run
+docker pull mongo
+docker run -itd --name mongo -p 27017:27017 --cpus 4 --memory 8g mongo
 ```
 
 
