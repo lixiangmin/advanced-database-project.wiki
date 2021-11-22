@@ -46,7 +46,7 @@ db.movies_metadata.find({"genres":{
 db.movies_metadata.find({"genres":{
         "id": 35,
         "name": "Comedy"
-    }}).pretty()
+    }}).count()
 
 # return the time cost: 48 ms
 db.movies_metadata.find({"genres":{
