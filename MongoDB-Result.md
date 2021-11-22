@@ -17,8 +17,8 @@ use full_movie_lens
 
 # Evaluation
 
-### Selects movie released after 2020
-i.e.,查找2000年之后上映的全部电影
+### Select movies released after 2020
+i.e., 查找2000年之后上映的全部电影
 ```
 # return beautified results
 db.movies_metadata.find({"release_date" : {$gte:ISODate('2000-01-01T00:00:00Z')}}).pretty()
@@ -27,7 +27,9 @@ db.movies_metadata.find({"release_date" : {$gte:ISODate('2000-01-01T00:00:00Z')}
 db.movies_metadata.find({"release_date" : {$gte:ISODate('2000-01-01T00:00:00Z')}}).count()
 ```
 
-### 查找所有的喜剧片（利用关系和节点的查询）
+### Select all comedies
+i.e., 查找所有的喜剧片
+
 ### 查找平均评分4.0以上的电影（利用关系和节点并运算的查询[嵌套查询]）
 ### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
 ### 出现次数最多的20个关键字所涉及的电影
