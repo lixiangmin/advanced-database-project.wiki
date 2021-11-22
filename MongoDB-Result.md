@@ -7,7 +7,7 @@ On this page, we offer the performance evaluation of MongoDB, including CURD ope
 We use Docker for MongoDB deployment and evaluation with the configuration of 4 core CPU and 4GB memory.
 To deploy the MongoDB container, run the following commands in the shell:
 
-```
+```shell
 docker pull mongo
 docker run -itd --name mongo -p 27017:27017 --cpus 4 --memory 8g mongo
 docker exec -it mongo mongo admin
@@ -22,7 +22,7 @@ use full_movie_lens
 
 ### Select movies released after 2020
 i.e., 查找2000年之后上映的全部电影
-```
+```shell
 # return beautified results
 db.movies_metadata.find({"release_date" : {$gte:ISODate('2000-01-01T00:00:00Z')}}).pretty()
 
@@ -35,7 +35,7 @@ db.movies_metadata.find({"release_date" : {$gte:ISODate('2000-01-01T00:00:00Z')}
 
 ### Select all comedies
 i.e., 查找所有的喜剧片
-```
+```shell
 # return beautified results
 db.movies_metadata.find({"genres":{
         "id": 35,
