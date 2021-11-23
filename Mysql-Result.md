@@ -1,5 +1,6 @@
 ## 插入时间
->  下表中的R表示测试平台CPU型号为AMD Ryzen 7 5800H(8C16T)，X表示Intel Xeon Gold 6226R（16C32T），且Ubuntu R虚拟机平台设置为（2C2T）  
+>  下表中的R表示测试平台CPU型号为AMD Ryzen 7 5800H(8C16T)，X表示Intel Xeon Gold 6226R（16C32T），  
+且Ubuntu R虚拟机平台设置为（2C2T）  
 
 | Table | Ubuntu R |  Windows R | Ubuntu X |
 | :---- | :----: | :----: |:----: |
@@ -24,7 +25,7 @@ FROM movies_metadata
 WHERE release_date >= '2001-01-01';
 ```
 Rows：23288  
-Time：20 ms (Windows) (ubuntuR) 27ms(ubuntuX)
+Time：20 ms (Windows) (Ubuntu R) 27ms(Ubuntu X)
 
 ### 查找所有的喜剧片
 ```
@@ -44,7 +45,7 @@ WHERE
 ```
 
 Rows：13176  
-Time：40 ms (Windows) (ubuntuR) 64ms(ubuntuX)
+Time：40 ms (Windows) (Ubuntu R) 64ms(Ubuntu X)
 
 ### 查找平均评分4.0以上的电影
 ```
@@ -64,7 +65,7 @@ WHERE id IN (
 );
 ```
 Rows：206  
-Time：9010 ms (Windows)11320 (ubuntuR) 10340ms(ubuntuX)
+Time：9010 ms (Windows)11320 (Ubuntu R) 10340ms(Ubuntu X)
 
 ### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
 ```
@@ -77,7 +78,7 @@ WHERE movies_metadataid  IN (
 );
 ```
 Rows：15  
-Time：4950 ms (Windows)5680 (ubuntuR) 5790ms(ubuntuX)
+Time：4950 ms (Windows)5680 (Ubuntu R) 5790ms(Ubuntu X)
 
 ### 出现次数最多的20个关键字所涉及的电影
 ```
@@ -94,7 +95,7 @@ WHERE name IN (
 );
 ```
 Rows：11880   
-Time：170 ms (Windows)190ms (ubuntuR) 177ms(ubuntuX)
+Time：170 ms (Windows)190ms (Ubuntu R) 177ms(Ubuntu X)
 
 ### 10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
 ```
@@ -104,7 +105,7 @@ WHERE credits_newid IN(
 862,8844,15602,31357,11862,949,11860,45325,9091,710);
 ```
 Rows：306  
-Time：5 ms (Windows) 2ms (ubuntuR) 2ms(ubuntuX)
+Time：5 ms (Windows) 2ms (Ubuntu R) 2ms(Ubuntu X)
 
 ### 所有电影中工作的全部crew信息（union）
 ```
@@ -112,7 +113,7 @@ SELECT DISTINCT name
 FROM credits_newcrew;
 ```
 Rows：157447  
-Time：330 ms (Windows) 301 (ubuntuR) 288ms(ubuntuX)
+Time：330 ms (Windows) 301 (Ubuntu R) 288ms(Ubuntu X)
 ### 10部电影Id[63, 2107, 2610, 6471, 8388, 9442, 11353, 11584, 15159, 82675]中，都作为crew参与的人员名单(intersect)
 ```
 SELECT DISTINCT name,COUNT(NAME)
@@ -123,7 +124,7 @@ GROUP BY name
 HAVING COUNT(name)>9;
 ```
 Rows：1(Steve Martin)  
-Time：4 ms (Windows)  1.1ms (ubuntuR)  2.8ms(ubuntuX)
+Time：4 ms (Windows)  1.1ms (Ubuntu R)  2.8ms(Ubuntu X)
 ## 更新测试
 ### 更新userId <= 23000 的所有用户评分为5.0
 ```
@@ -131,7 +132,7 @@ UPDATE ratings SET rating=5.0 WHERE userId<=23000;
 ```
 Rows：2219838  
 Changed: 1899447  
-Time：39310 ms (Windows)24840ms (ubuntuR) 43730ms(ubuntuX)
+Time：39310 ms (Windows)24840ms (Ubuntu R) 43730ms(Ubuntu X)
 ## 删除测试
 ### 删除userId <= 23000 的所有用户评分
 
@@ -139,4 +140,4 @@ Time：39310 ms (Windows)24840ms (ubuntuR) 43730ms(ubuntuX)
 DELETE FROM ratings WHERE userId<=23000;
 ```
 Rows：2219838  
-Time：54750 ms (Windows)21680 ms(ubuntuR) 43580ms(ubuntuX)
+Time：54750 ms (Windows)21680 ms(Ubuntu R) 43580ms(Ubuntu X)
