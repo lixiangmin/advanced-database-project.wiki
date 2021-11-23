@@ -1,0 +1,133 @@
+插入时间
+			   (ubuntu Ryzen)   (ubuntu Xeon)  (Windows Ryzen)
+movies_metadata			0.84s		5.34s 		0.74s
+-belongs_to_collection		0.08s      	2.69s		0.08s
+-genres				0.70s 		4.35s		0.75s
+-production_companies		0.55s	  	4.03s		0.58s
+-production_countries		0.44s	  	3.54s		0.45s
+-spoken_languages		0.43s  		3.50s		0.44s
+
+links				0.18s  	 	2.40s		0.20s
+ratings				1min46.67s  	4min35.58s	2min0.09s
+credits_new			0.18s  		3.30s		0.22s
+credits_newcast			5.70s  		24.13s		5.53s
+credits_newcrew			4.36s 		20.88s		4.43s
+keywords			0.18s 		3.0s		0.22s
+keywordskeywords		1.13s  		6.65s		1.33s
+
+查找2000年之后上映的全部电影
+SELECT DISTINCT id 
+FROM movies_metadata 
+WHERE release_date >= '2001-01-01';
+
+Rows：23288
+Time：20 ms (Windows) (ubuntuR) 27ms(ubuntuX)
+
+查找所有的喜剧片
+SELECT 
+    id,title
+FROM
+    movies_metadata
+WHERE 
+    id IN 
+(
+    SELECT 
+        movies_metadataid 
+    FROM 
+        movies_metadatagenres 
+    WHERE name = 'Comedy'
+
+Rows：13176
+Time：40 ms (Windows) (ubuntuR) 64ms(ubuntuX)
+
+查找平均评分4.0以上的电影
+
+SELECT DISTINCT id
+FROM movies_metadata
+WHERE id IN (
+    SELECT DISTINCT movieId
+    FROM
+    (
+        SELECT
+            movieId,
+            avg(rating) AS score
+        FROM ratings
+        GROUP BY movieId
+    ) AS ra
+    WHERE score > 4.0
+);
+
+Rows：206
+Time：9010 ms (Windows)11320 (ubuntuR) 10340ms(ubuntuX)
+
+
+查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
+
+SELECT DISTINCT name
+FROM movies_metadatagenres 
+WHERE movies_metadataid  IN (
+    SELECT movieId
+    FROM ratings
+    WHERE userId = 2
+);
+
+Rows：15
+Time：4950 ms (Windows)5680 (ubuntuR) 5790ms(ubuntuX)
+
+出现次数最多的20个关键字所涉及的电影
+
+SELECT DISTINCT keywordsid
+FROM keywordskeywords 
+WHERE name IN (
+    SELECT name
+    FROM (
+        SELECT name
+        FROM keywordskeywords 
+        GROUP BY name 
+        ORDER BY count( * ) DESC  LIMIT 20
+        ) AS ORD
+);
+
+Rows：11880
+Time：170 ms (Windows)190ms (ubuntuR) 177ms(ubuntuX)
+
+10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
+
+SELECT DISTINCT name
+FROM credits_newcrew
+WHERE credits_newid IN(
+862,8844,15602,31357,11862,949,11860,45325,9091,710);
+
+Rows：306
+Time：5 ms (Windows)2ms (ubuntuR) 2ms(ubuntuX)
+
+所有电影中工作的全部crew信息（union）
+SELECT DISTINCT name
+FROM credits_newcrew;
+
+Rows：157447
+Time：330 ms (Windows) 301 (ubuntuR) 288ms(ubuntuX)
+
+10部电影Id[63, 2107, 2610, 6471, 8388, 9442, 11353, 11584, 15159, 82675]中，都作为crew参与的人员名单(intersect)
+
+SELECT DISTINCT name,COUNT(NAME)
+FROM credits_newcrew
+WHERE credits_newid IN(
+63, 2107, 2610, 6471, 8388, 9442, 11353, 11584, 15159, 82675)
+GROUP BY name 
+HAVING COUNT(name)>9;
+
+Rows：1(Steve Martin)
+Time：4 ms (Windows)1.1ms (ubuntuR) 2.8ms(ubuntuX)
+
+更新userId <= 23000 的所有用户评分为5.0
+
+UPDATE ratings SET rating=5.0 WHERE userId<=23000;
+Rows：2219838    Changed: 1899447
+Time：39310 ms (Windows)24840ms (ubuntuR) 43730ms(ubuntuX)
+
+删除userId <= 23000 的所有用户评分
+
+DELETE FROM ratings WHERE userId<=23000;
+Rows：2219838
+Time：54750 ms (Windows)21680 ms(ubuntuR) 43580ms(ubuntuX)
