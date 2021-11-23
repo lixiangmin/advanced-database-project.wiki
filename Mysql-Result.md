@@ -1,4 +1,4 @@
-## 插入时间
+## 插入测试
 >  下表中的R表示测试平台CPU型号为AMD Ryzen 7 5800H(16 Threads)  
 X表示Intel Xeon Gold 6226R（32 Threads）  
 此外，Ubuntu R虚拟机平台设置为（4 Threads）  
