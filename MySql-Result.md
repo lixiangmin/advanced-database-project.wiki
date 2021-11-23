@@ -1,24 +1,47 @@
+## 运行
+首先需要将processedData文件夹存放在Mysql文件夹中。
+```
+docker build -t mysql-image .
+docker run --cpus 4 --memory 8g --name mysql-container -e MYSQL_ROOT_PASSWORD=123456 -p 3306:3306 -d mysql-image
+docker exec -it mysql-container /bin/bash
+mysql -u root -p
+123456
+```
+
+* 插入所有表
+
+`source create&insert.sql`
+
+* 删除所有表
+
+`source delete.sql`
+
 ## 插入测试
 >  下表中的R表示测试平台CPU型号为AMD Ryzen 7 5800H(16 Threads)  
 X表示Intel Xeon Gold 6226R（32 Threads）  
 此外，Ubuntu R虚拟机平台设置为（4 Threads）  
+Docker1(cpu=1,mem=2g)为Intel i5-7300U 
 
-| Table | Ubuntu R |  Windows R | Ubuntu X |
-| :---- | :----: | :----: |:----: |
-| movies_metadata | 0.84s | 0.74s | 5.34s |
-| movies_metadatabelongs_to_collection |0.08s | 0.08s | 2.69s |
-| movies_metadatagenres | 0.70s | 0.75s | 4.35s |
-| movies_metadataproduction_companies | 0.55s | 0.58s | 4.03s |
-| movies_metadataproduction_countries | 0.44s | 0.45s | 3.54s |
-| movies_metadataspoken_languages| 0.43s | 0.44s | 3.50s |
-| links | 0.18s | 0.20s | 2.40s |
-| ratings | 1min 46.67s | 2min 0.09s| 4min 35.58s| 
-| credits_new | 0.18s | 0.22s |  3.30s |
-| credits_newcast | 5.70s | 5.53s | 24.13s | 
-| credits_newcrew | 4.36s | 4.43s | 20.88s |
-| keywords | 0.18s | 0.22s |  3.0s |
-| keywordskeywords | 1.13s | 1.33s | 6.65s | 
+| Table | Ubuntu R |  Windows R | Ubuntu X | Docker1|
+| :---- | :----: | :----: |:----: |:----: |
+| movies_metadata | 0.84s | 0.74s | 5.34s |3.96s|
+| movies_metadatabelongs_to_collection |0.08s | 0.08s | 2.69s |0.82s|
+| movies_metadatagenres | 0.70s | 0.75s | 4.35s |2.13s|
+| movies_metadataproduction_companies | 0.55s | 0.58s | 4.03s |1.60s|
+| movies_metadataproduction_countries | 0.44s | 0.45s | 3.54s |1.85s|
+| movies_metadataspoken_languages| 0.43s | 0.44s | 3.50s |1.31s|
+| links | 0.18s | 0.20s | 2.40s |0.80s|
+| ratings | 1min 46.67s | 2min 0.09s| 4min 35.58s| 2min 31.06s|
+| credits_new | 0.18s | 0.22s |  3.30s |0.57s|
+| credits_newcast | 5.70s | 5.53s | 24.13s | 9.96s|
+| credits_newcrew | 4.36s | 4.43s | 20.88s |5.32s|
+| keywords | 0.18s | 0.22s |  3.0s |0.93s|
+| keywordskeywords | 1.13s | 1.33s | 6.65s | 1.89s|
 ## 查找测试
+
+设置输出到文件，不计算输出到屏幕的时间
+`tee output.txt`
+
 ### 查找2000年之后上映的全部电影
 ```sql
 SELECT DISTINCT id 
@@ -30,6 +53,7 @@ WHERE release_date >= '2001-01-01';
     - 20ms(Windows)  
     - 同上(Ubuntu R)  
     - 27ms(Ubuntu X)
+    - 30ms(Docker1)
 
 ### 查找所有的喜剧片
 ```sql
@@ -53,6 +77,7 @@ WHERE
     - 40ms(Windows)  
     - 同上(Ubuntu R)  
     - 64ms(Ubuntu X)
+    - 140ms(Docker1)
 
 ### 查找平均评分4.0以上的电影
 ```sql
@@ -76,6 +101,7 @@ WHERE id IN (
     - 9010ms(Windows)  
     - 11320ms(Ubuntu R)  
     - 10340ms(Ubuntu X)
+    - 21900ms(Docker1)
 
 ### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
 ```sql
@@ -92,6 +118,7 @@ WHERE movies_metadataid  IN (
     - 4950ms(Windows)
     - 5680ms(Ubuntu R) 
     - 5790ms(Ubuntu X)
+    - 13220ms(Docker1)
 
 ### 出现次数最多的20个关键字所涉及的电影
 ```sql
@@ -112,6 +139,7 @@ WHERE name IN (
     - 170ms(Windows)
     - 190ms(Ubuntu R) 
     - 177ms(Ubuntu X)
+    - 380ms(Docker1)
 
 ### 10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
 ```sql
@@ -125,6 +153,7 @@ WHERE credits_newid IN(
     - 5ms(Windows) 
     - 2ms(Ubuntu R) 
     - 2ms(Ubuntu X)
+    - 10ms(Docker1)
 ### 所有电影中工作的全部crew信息（union）
 ```sql
 SELECT DISTINCT name
@@ -135,6 +164,7 @@ FROM credits_newcrew;
     - 330ms(Windows) 
     - 301ms(Ubuntu R) 
     - 288ms(Ubuntu X)
+    - 2001ms(Docker1)
 ### 10部电影Id[63, 2107, 2610, 6471, 8388, 9442, 11353, 11584, 15159, 82675]中，都作为crew参与的人员名单(intersect)
 ```sql
 SELECT DISTINCT name,COUNT(NAME)
@@ -149,6 +179,7 @@ HAVING COUNT(name)>9;
     - 4.0ms(Windows)  
     - 1.1ms(Ubuntu R)  
     - 2.8ms(Ubuntu X)
+    - 4ms(Docker1)
 ## 更新测试
 ### 更新userId <= 23000 的所有用户评分为5.0
 ```sql
@@ -160,6 +191,7 @@ UPDATE ratings SET rating=5.0 WHERE userId<=23000;
     - 39310ms(Windows)
     - 24840ms(Ubuntu R) 
     - 43730ms(Ubuntu X)
+    - 30710ms(Docker1)
 ## 删除测试
 ### 删除userId <= 23000 的所有用户评分
 
@@ -171,3 +203,4 @@ DELETE FROM ratings WHERE userId<=23000;
     - 54750ms(Windows)
     - 21680ms(Ubuntu R) 
     - 43580ms(Ubuntu X)
+    - 30290ms(Docker1)
