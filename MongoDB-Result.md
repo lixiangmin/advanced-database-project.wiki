@@ -65,7 +65,9 @@ db.movies_metadata.find({"genres":{
     }}).explain("executionStats")
 ```
 
-### 3 查找平均评分4.0以上的电影（利用关系和节点并运算的查询[嵌套查询]）
+### 3 Select all movies with an average rating of 4.0 or higher
+i.e., 查找平均评分4.0以上的电影
+
 ### 4 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
 ### 5 出现次数最多的20个关键字所涉及的电影
 ### 6 10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
