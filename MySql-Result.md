@@ -20,7 +20,7 @@ X表示Intel Xeon Gold 6226R（32 Threads）
 | keywordskeywords | 1.13s | 1.33s | 6.65s | 
 ## 查找测试
 ### 查找2000年之后上映的全部电影
-```
+```sql
 SELECT DISTINCT id 
 FROM movies_metadata 
 WHERE release_date >= '2001-01-01';
@@ -32,7 +32,7 @@ WHERE release_date >= '2001-01-01';
     - 27ms(Ubuntu X)
 
 ### 查找所有的喜剧片
-```
+```sql
 SELECT 
     id,title
 FROM
@@ -55,7 +55,7 @@ WHERE
     - 64ms(Ubuntu X)
 
 ### 查找平均评分4.0以上的电影
-```
+```sql
 SELECT DISTINCT id
 FROM movies_metadata
 WHERE id IN (
@@ -78,7 +78,7 @@ WHERE id IN (
     - 10340ms(Ubuntu X)
 
 ### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
-```
+```sql
 SELECT DISTINCT name
 FROM movies_metadatagenres 
 WHERE movies_metadataid  IN (
@@ -94,7 +94,7 @@ WHERE movies_metadataid  IN (
     - 5790ms(Ubuntu X)
 
 ### 出现次数最多的20个关键字所涉及的电影
-```
+```sql
 SELECT DISTINCT keywordsid
 FROM keywordskeywords 
 WHERE name IN (
@@ -114,7 +114,7 @@ WHERE name IN (
     - 177ms(Ubuntu X)
 
 ### 10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
-```
+```sql
 SELECT DISTINCT name
 FROM credits_newcrew
 WHERE credits_newid IN(
@@ -126,7 +126,7 @@ WHERE credits_newid IN(
     - 2ms(Ubuntu R) 
     - 2ms(Ubuntu X)
 ### 所有电影中工作的全部crew信息（union）
-```
+```sql
 SELECT DISTINCT name
 FROM credits_newcrew;
 ```
@@ -136,7 +136,7 @@ FROM credits_newcrew;
     - 301ms(Ubuntu R) 
     - 288ms(Ubuntu X)
 ### 10部电影Id[63, 2107, 2610, 6471, 8388, 9442, 11353, 11584, 15159, 82675]中，都作为crew参与的人员名单(intersect)
-```
+```sql
 SELECT DISTINCT name,COUNT(NAME)
 FROM credits_newcrew
 WHERE credits_newid IN(
@@ -151,7 +151,7 @@ HAVING COUNT(name)>9;
     - 2.8ms(Ubuntu X)
 ## 更新测试
 ### 更新userId <= 23000 的所有用户评分为5.0
-```
+```sql
 UPDATE ratings SET rating=5.0 WHERE userId<=23000;
 ```
 - Rows：2219838  
@@ -163,7 +163,7 @@ UPDATE ratings SET rating=5.0 WHERE userId<=23000;
 ## 删除测试
 ### 删除userId <= 23000 的所有用户评分
 
-```
+```sql
 DELETE FROM ratings WHERE userId<=23000;
 ```
 - Rows：2219838  
