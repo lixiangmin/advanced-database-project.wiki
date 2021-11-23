@@ -30,7 +30,7 @@ use full_movie_lens
 
 
 ## Retrieve
-### Select movies released after 2020
+### 1 Select movies released after 2020
 i.e., 查找2000年之后上映的全部电影
 ```shell
 # return beautified results
@@ -43,7 +43,7 @@ db.movies_metadata.find({"release_date" : {$gte:ISODate('2000-01-01T00:00:00Z')}
 db.movies_metadata.find({"release_date" : {$gte:ISODate('2000-01-01T00:00:00Z')}}).explain("executionStats")
 ```
 
-### Select all comedies
+### 2 Select all comedies
 i.e., 查找所有的喜剧片
 ```shell
 # return beautified results
@@ -65,14 +65,14 @@ db.movies_metadata.find({"genres":{
     }}).explain("executionStats")
 ```
 
-### 查找平均评分4.0以上的电影（利用关系和节点并运算的查询[嵌套查询]）
-### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
-### 出现次数最多的20个关键字所涉及的电影
-### 10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
-### 所有电影中工作的全部crew信息（union）
+### 3 查找平均评分4.0以上的电影（利用关系和节点并运算的查询[嵌套查询]）
+### 4 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
+### 5 出现次数最多的20个关键字所涉及的电影
+### 6 10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
+### 7 所有电影中工作的全部crew信息（union）
 
 ## Update
-### 更新userId <= 23000 的所有用户评分为5.0
+### 1 更新userId <= 23000 的所有用户评分为5.0
 ## Delete
-### 删除userId <= 23000 的所有用户评分
+### 2 删除userId <= 23000 的所有用户评分
 
