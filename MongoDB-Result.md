@@ -19,7 +19,17 @@ use full_movie_lens
 
 
 # Evaluation
+## Create
+| Num  | Collection name | Row count  | Insert time (s)    |
+| ---- | --------------- | ---------- | ------------------ |
+| 1    | credit          | 45,447     | 6.53911018371582   |
+| 2    | keywords        | 46,419     | 0.807781457901001  |
+| 3    | links           | 45,853     | 0.4604940414428711 |
+| 4    | movies_metadata | 45,433     | 1.9671862125396729 |
+| 5    | ratings         | 26,117,932 | 326.0406918525696  |
 
+
+## Retrieve
 ### Select movies released after 2020
 i.e., 查找2000年之后上映的全部电影
 ```shell
@@ -61,7 +71,8 @@ db.movies_metadata.find({"genres":{
 ### 10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
 ### 所有电影中工作的全部crew信息（union）
 
-
+## Update
 ### 更新userId <= 23000 的所有用户评分为5.0
+## Delete
 ### 删除userId <= 23000 的所有用户评分
 
