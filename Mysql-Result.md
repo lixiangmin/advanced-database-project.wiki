@@ -21,8 +21,7 @@ SELECT DISTINCT id
 FROM movies_metadata 
 WHERE release_date >= '2001-01-01';
 ```
-Rows：23288
-
+Rows：23288  
 Time：20 ms (Windows) (ubuntuR) 27ms(ubuntuX)
 
 ### 查找所有的喜剧片
@@ -42,8 +41,7 @@ WHERE
 );
 ```
 
-Rows：13176
-
+Rows：13176  
 Time：40 ms (Windows) (ubuntuR) 64ms(ubuntuX)
 
 ### 查找平均评分4.0以上的电影
@@ -63,8 +61,7 @@ WHERE id IN (
     WHERE score > 4.0
 );
 ```
-Rows：206
-
+Rows：206  
 Time：9010 ms (Windows)11320 (ubuntuR) 10340ms(ubuntuX)
 
 ### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
@@ -77,8 +74,7 @@ WHERE movies_metadataid  IN (
     WHERE userId = 2
 );
 ```
-Rows：15
-
+Rows：15  
 Time：4950 ms (Windows)5680 (ubuntuR) 5790ms(ubuntuX)
 
 ### 出现次数最多的20个关键字所涉及的电影
@@ -95,28 +91,25 @@ WHERE name IN (
         ) AS ORD
 );
 ```
-Rows：11880
-
+Rows：11880   
 Time：170 ms (Windows)190ms (ubuntuR) 177ms(ubuntuX)
 
-###10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
+### 10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
 ```
 SELECT DISTINCT name
 FROM credits_newcrew
 WHERE credits_newid IN(
 862,8844,15602,31357,11862,949,11860,45325,9091,710);
 ```
-Rows：306
-
-Time：5 ms (Windows)2ms (ubuntuR) 2ms(ubuntuX)
+Rows：306  
+Time：5 ms (Windows) 2ms (ubuntuR) 2ms(ubuntuX)
 
 ### 所有电影中工作的全部crew信息（union）
 ```
 SELECT DISTINCT name
 FROM credits_newcrew;
 ```
-Rows：157447
-
+Rows：157447  
 Time：330 ms (Windows) 301 (ubuntuR) 288ms(ubuntuX)
 ### 10部电影Id[63, 2107, 2610, 6471, 8388, 9442, 11353, 11584, 15159, 82675]中，都作为crew参与的人员名单(intersect)
 ```
@@ -127,18 +120,15 @@ WHERE credits_newid IN(
 GROUP BY name 
 HAVING COUNT(name)>9;
 ```
-Rows：1(Steve Martin)
-
-Time：4 ms (Windows)1.1ms (ubuntuR) 2.8ms(ubuntuX)
+Rows：1(Steve Martin)  
+Time：4 ms (Windows)  1.1ms (ubuntuR)  2.8ms(ubuntuX)
 ## 更新测试
 ### 更新userId <= 23000 的所有用户评分为5.0
 ```
 UPDATE ratings SET rating=5.0 WHERE userId<=23000;
 ```
-Rows：2219838    
-
-Changed: 1899447
-
+Rows：2219838  
+Changed: 1899447  
 Time：39310 ms (Windows)24840ms (ubuntuR) 43730ms(ubuntuX)
 ## 删除测试
 ### 删除userId <= 23000 的所有用户评分
@@ -146,6 +136,5 @@ Time：39310 ms (Windows)24840ms (ubuntuR) 43730ms(ubuntuX)
 ```
 DELETE FROM ratings WHERE userId<=23000;
 ```
-Rows：2219838
-
+Rows：2219838  
 Time：54750 ms (Windows)21680 ms(ubuntuR) 43580ms(ubuntuX)
