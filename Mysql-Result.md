@@ -1,6 +1,6 @@
 ## 插入时间
-> 下表中的R表示测试平台CPU型号为AMD Ryzen 7 5800H(8C16T)，X表示Intel Xeon Gold 6226R（16C32T）  
-> Ubuntu R平台中设置为（2C2T）
+>  下表中的R表示测试平台CPU型号为AMD Ryzen 7 5800H(8C16T)，X表示Intel Xeon Gold 6226R（16C32T），且Ubuntu R虚拟机平台设置为（2C2T）  
+
 | Table | Ubuntu R |  Windows R | Ubuntu X |
 | :---- | :----: | :----: |:----: |
 | movies_metadata | 0.84s | 0.74s | 5.34s |
