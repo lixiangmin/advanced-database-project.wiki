@@ -14,8 +14,8 @@
 | credits_newcrew | 4.36s | 4.43s | 20.88s |
 | keywords | 0.18s | 0.22s |  3.0s |
 | keywordskeywords | 1.13s | 1.33s | 6.65s | 
-
-查找2000年之后上映的全部电影
+## 查找测试
+### 查找2000年之后上映的全部电影
 ```
 SELECT DISTINCT id 
 FROM movies_metadata 
@@ -25,7 +25,7 @@ Rows：23288
 
 Time：20 ms (Windows) (ubuntuR) 27ms(ubuntuX)
 
-查找所有的喜剧片
+### 查找所有的喜剧片
 ```
 SELECT 
     id,title
@@ -46,7 +46,7 @@ Rows：13176
 
 Time：40 ms (Windows) (ubuntuR) 64ms(ubuntuX)
 
-查找平均评分4.0以上的电影
+### 查找平均评分4.0以上的电影
 ```
 SELECT DISTINCT id
 FROM movies_metadata
@@ -67,8 +67,7 @@ Rows：206
 
 Time：9010 ms (Windows)11320 (ubuntuR) 10340ms(ubuntuX)
 
-
-查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
+### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
 ```
 SELECT DISTINCT name
 FROM movies_metadatagenres 
@@ -82,7 +81,7 @@ Rows：15
 
 Time：4950 ms (Windows)5680 (ubuntuR) 5790ms(ubuntuX)
 
-出现次数最多的20个关键字所涉及的电影
+### 出现次数最多的20个关键字所涉及的电影
 ```
 SELECT DISTINCT keywordsid
 FROM keywordskeywords 
@@ -100,7 +99,7 @@ Rows：11880
 
 Time：170 ms (Windows)190ms (ubuntuR) 177ms(ubuntuX)
 
-10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
+###10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
 ```
 SELECT DISTINCT name
 FROM credits_newcrew
@@ -111,7 +110,7 @@ Rows：306
 
 Time：5 ms (Windows)2ms (ubuntuR) 2ms(ubuntuX)
 
-所有电影中工作的全部crew信息（union）
+### 所有电影中工作的全部crew信息（union）
 ```
 SELECT DISTINCT name
 FROM credits_newcrew;
@@ -119,8 +118,7 @@ FROM credits_newcrew;
 Rows：157447
 
 Time：330 ms (Windows) 301 (ubuntuR) 288ms(ubuntuX)
-
-10部电影Id[63, 2107, 2610, 6471, 8388, 9442, 11353, 11584, 15159, 82675]中，都作为crew参与的人员名单(intersect)
+### 10部电影Id[63, 2107, 2610, 6471, 8388, 9442, 11353, 11584, 15159, 82675]中，都作为crew参与的人员名单(intersect)
 ```
 SELECT DISTINCT name,COUNT(NAME)
 FROM credits_newcrew
@@ -132,8 +130,8 @@ HAVING COUNT(name)>9;
 Rows：1(Steve Martin)
 
 Time：4 ms (Windows)1.1ms (ubuntuR) 2.8ms(ubuntuX)
-
-更新userId <= 23000 的所有用户评分为5.0
+## 更新测试
+### 更新userId <= 23000 的所有用户评分为5.0
 ```
 UPDATE ratings SET rating=5.0 WHERE userId<=23000;
 ```
@@ -142,8 +140,8 @@ Rows：2219838
 Changed: 1899447
 
 Time：39310 ms (Windows)24840ms (ubuntuR) 43730ms(ubuntuX)
-
-删除userId <= 23000 的所有用户评分
+## 删除测试
+### 删除userId <= 23000 的所有用户评分
 
 ```
 DELETE FROM ratings WHERE userId<=23000;
