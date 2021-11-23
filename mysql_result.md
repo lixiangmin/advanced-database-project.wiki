@@ -1,19 +1,21 @@
-插入时间
-			   (ubuntu Ryzen)   (ubuntu Xeon)  (Windows Ryzen)
-movies_metadata			0.84s		5.34s 		0.74s
+# 插入时间
+ (ubuntu Ryzen)   (ubuntu Xeon)  (Windows Ryzen)
+### movies_metadata			0.84s		5.34s 		0.74s
 -belongs_to_collection		0.08s      	2.69s		0.08s
 -genres				0.70s 		4.35s		0.75s
 -production_companies		0.55s	  	4.03s		0.58s
 -production_countries		0.44s	  	3.54s		0.45s
 -spoken_languages		0.43s  		3.50s		0.44s
 
-links				0.18s  	 	2.40s		0.20s
-ratings				1min46.67s  	4min35.58s	2min0.09s
-credits_new			0.18s  		3.30s		0.22s
-credits_newcast			5.70s  		24.13s		5.53s
-credits_newcrew			4.36s 		20.88s		4.43s
-keywords			0.18s 		3.0s		0.22s
-keywordskeywords		1.13s  		6.65s		1.33s
+### links				
+0.18s  	 	2.40s		0.20s
+### ratings				
+1min46.67s  	4min35.58s	2min0.09s
+### credits_new			0.18s  		3.30s		0.22s
+### credits_newcast			5.70s  		24.13s		5.53s
+### credits_newcrew			4.36s 		20.88s		4.43s
+### keywords			0.18s 		3.0s		0.22s
+### keywordskeywords		1.13s  		6.65s		1.33s
 
 查找2000年之后上映的全部电影
 SELECT DISTINCT id 
@@ -24,7 +26,7 @@ Rows：23288
 Time：20 ms (Windows) (ubuntuR) 27ms(ubuntuX)
 
 查找所有的喜剧片
-SELECT 
+`SELECT 
     id,title
 FROM
     movies_metadata
@@ -36,6 +38,7 @@ WHERE
     FROM 
         movies_metadatagenres 
     WHERE name = 'Comedy'
+);`
 
 Rows：13176
 Time：40 ms (Windows) (ubuntuR) 64ms(ubuntuX)
