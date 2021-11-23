@@ -75,12 +75,12 @@ i.e., 查找平均评分4.0以上的电影
 
 ## Update
 ### 1 更新userId <= 23000 的所有用户评分为5.0
-```
+```shell
 db.ratings.update({'userId':{$lte : 23000}},{$set:{'rating':5.0}})
 ```
 
 ## Delete
 ### 2 删除userId <= 23000 的所有用户评分
-```
+```shell
 db.ratings.remove({'userId':{$lte : 23000}})
 ```
