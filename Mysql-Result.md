@@ -1,7 +1,9 @@
-### 插入时间
-| Table | Ubuntu Ryzen |  Windows Ryzen | Ubuntu Xeon |
+## 插入时间
+> 下表中的R表示测试平台CPU型号为AMD Ryzen 7 5800H(8C16T)，X表示Intel Xeon Gold 6226R（16C32T）  
+> Ubuntu R平台中设置为（2C2T）
+| Table | Ubuntu R |  Windows R | Ubuntu X |
 | :---- | :----: | :----: |:----: |
-| movies_metadata | 0.84s | 0.74s |5.34s |
+| movies_metadata | 0.84s | 0.74s | 5.34s |
 | movies_metadatabelongs_to_collection |0.08s | 0.08s | 2.69s |
 | movies_metadatagenres | 0.70s | 0.75s | 4.35s |
 | movies_metadataproduction_companies | 0.55s | 0.58s | 4.03s |
