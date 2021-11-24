@@ -56,7 +56,7 @@ WHERE release_date >= '2001-01-01';
     - 同上(Ubuntu R)  
     - 27ms(Ubuntu X)
     - 30ms(Docker1)
-
+    - 23ms(Docker2)
 ### 查找所有的喜剧片
 ```sql
 SELECT 
@@ -80,7 +80,7 @@ WHERE
     - 同上(Ubuntu R)  
     - 64ms(Ubuntu X)
     - 140ms(Docker1)
-
+    - 47ms(Docker2)
 ### 查找平均评分4.0以上的电影
 ```sql
 SELECT DISTINCT id
@@ -104,7 +104,7 @@ WHERE id IN (
     - 11320ms(Ubuntu R)  
     - 10340ms(Ubuntu X)
     - 21900ms(Docker1)
-
+    - 14120ms(Docker2)
 ### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
 ```sql
 SELECT DISTINCT name
@@ -121,7 +121,7 @@ WHERE movies_metadataid  IN (
     - 5680ms(Ubuntu R) 
     - 5790ms(Ubuntu X)
     - 13220ms(Docker1)
-
+    - 6040ms(Docker2)
 ### 出现次数最多的20个关键字所涉及的电影
 ```sql
 SELECT DISTINCT keywordsid
@@ -142,7 +142,7 @@ WHERE name IN (
     - 190ms(Ubuntu R) 
     - 177ms(Ubuntu X)
     - 380ms(Docker1)
-
+    - 346ms(Docker2)
 ### 10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
 ```sql
 SELECT DISTINCT name
@@ -156,6 +156,7 @@ WHERE credits_newid IN(
     - 2ms(Ubuntu R) 
     - 2ms(Ubuntu X)
     - 10ms(Docker1)
+    - 2ms(Docker2)
 ### 所有电影中工作的全部crew信息（union）
 ```sql
 SELECT DISTINCT name
@@ -167,6 +168,7 @@ FROM credits_newcrew;
     - 301ms(Ubuntu R) 
     - 288ms(Ubuntu X)
     - 2001ms(Docker1)
+    - 977ms(Docker2)
 ### 10部电影Id[63, 2107, 2610, 6471, 8388, 9442, 11353, 11584, 15159, 82675]中，都作为crew参与的人员名单(intersect)
 ```sql
 SELECT DISTINCT name,COUNT(NAME)
@@ -182,6 +184,7 @@ HAVING COUNT(name)>9;
     - 1.1ms(Ubuntu R)  
     - 2.8ms(Ubuntu X)
     - 4ms(Docker1)
+    - 2.1ms(Docker2)
 ## 更新测试
 ### 更新userId <= 23000 的所有用户评分为5.0
 ```sql
@@ -194,6 +197,7 @@ UPDATE ratings SET rating=5.0 WHERE userId<=23000;
     - 24840ms(Ubuntu R) 
     - 43730ms(Ubuntu X)
     - 30710ms(Docker1)
+    - 17630ms(Docker2)
 ## 删除测试
 ### 删除userId <= 23000 的所有用户评分
 
@@ -206,3 +210,4 @@ DELETE FROM ratings WHERE userId<=23000;
     - 21680ms(Ubuntu R) 
     - 43580ms(Ubuntu X)
     - 30290ms(Docker1)
+    - 15980ms(Docker2)
