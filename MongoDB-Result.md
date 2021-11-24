@@ -72,7 +72,7 @@ i.e., 查找平均评分4.0以上的电影
 ### 5 出现次数最多的20个关键字所涉及的电影
 ### 6 10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
 ```shell
-db.credit.explain().aggregate([
+db.credit.explain("executionStats").aggregate([
     { $match: {$or:[{id: 862},{id: 8844},{id: 15602},{id: 31357},{id: 11862},{id: 949},{id: 11860},{id: 45325},{id: 9091},{id: 710}]}},
     { $unwind: '$crew'},
     { $group : { _id : '$crew' }}
@@ -83,7 +83,7 @@ db.credit.explain().aggregate([
 
 ### 8 所有电影中工作的全部crew信息（union）
 ```shell
-db.credit.explain().aggregate([ 
+db.credit.explain("executionStats").aggregate([ 
         { $unwind: '$crew'},
         { $group: 
             { _id: '$crew' } 
