@@ -21,22 +21,22 @@ mysql -u root -p
 X表示Intel Xeon Gold 6226R（32 Threads）  
 此外，Ubuntu R虚拟机平台设置为（4 Threads）  
 Docker1(cpu=1,mem=2g)为Intel i5-7300U 
-
-| Table | Ubuntu R |  Windows R | Ubuntu X | Docker1|
-| :---- | :----: | :----: |:----: |:----: |
-| movies_metadata | 0.84s | 0.74s | 5.34s |3.96s|
-| movies_metadatabelongs_to_collection |0.08s | 0.08s | 2.69s |0.82s|
-| movies_metadatagenres | 0.70s | 0.75s | 4.35s |2.13s|
-| movies_metadataproduction_companies | 0.55s | 0.58s | 4.03s |1.60s|
-| movies_metadataproduction_countries | 0.44s | 0.45s | 3.54s |1.85s|
-| movies_metadataspoken_languages| 0.43s | 0.44s | 3.50s |1.31s|
-| links | 0.18s | 0.20s | 2.40s |0.80s|
-| ratings | 1min 46.67s | 2min 0.09s| 4min 35.58s| 2min 31.06s|
-| credits_new | 0.18s | 0.22s |  3.30s |0.57s|
-| credits_newcast | 5.70s | 5.53s | 24.13s | 9.96s|
-| credits_newcrew | 4.36s | 4.43s | 20.88s |5.32s|
-| keywords | 0.18s | 0.22s |  3.0s |0.93s|
-| keywordskeywords | 1.13s | 1.33s | 6.65s | 1.89s|
+Docker2(cpu=1,mem=2g)为AMD R7 5800H
+| Table | Ubuntu R |  Windows R | Ubuntu X | Docker1| Docker2|
+| :---- | :----: | :----: |:----: |:----: |:----: |
+| movies_metadata | 0.84s | 0.74s | 5.34s |3.96s| 0.95s |
+| movies_metadatabelongs_to_collection |0.08s | 0.08s | 2.69s |0.82s| 0.07s |
+| movies_metadatagenres | 0.70s | 0.75s | 4.35s |2.13s| 0.46s |
+| movies_metadataproduction_companies | 0.55s | 0.58s | 4.03s |1.60s| 0.38s |
+| movies_metadataproduction_countries | 0.44s | 0.45s | 3.54s |1.85s| 0.29s |
+| movies_metadataspoken_languages| 0.43s | 0.44s | 3.50s |1.31s| 0.29s |
+| links | 0.18s | 0.20s | 2.40s |0.80s| 0.10s |
+| ratings | 1min 46.67s | 2min 0.09s| 4min 35.58s| 2min 31.06s| 1min1.63s |
+| credits_new | 0.18s | 0.22s |  3.30s |0.57s| 0.12s |
+| credits_newcast | 5.70s | 5.53s | 24.13s | 9.96s| 4.07s |
+| credits_newcrew | 4.36s | 4.43s | 20.88s |5.32s| 3.27s |
+| keywords | 0.18s | 0.22s |  3.0s |0.93s| 0.11 |
+| keywordskeywords | 1.13s | 1.33s | 6.65s | 1.89s| 0.76s |
 ## 查找测试
 
 设置输出到文件，不计算输出到屏幕的时间
