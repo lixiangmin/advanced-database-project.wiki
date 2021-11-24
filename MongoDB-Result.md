@@ -75,8 +75,8 @@ i.e., 查找平均评分4.0以上的电影
 ```shell
 db.credit.aggregate([ 
         { $unwind: '$crew'},
-        { $group : 
-            { _id : '$crew' } 
+        { $group: 
+            { _id: '$crew' } 
         } 
     ],
     { allowDiskUse: true } 
