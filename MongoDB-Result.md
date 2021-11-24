@@ -79,7 +79,9 @@ db.credit.aggregate([
 ])
 ```
 
-### 7 所有电影中工作的全部crew信息（union）
+### 7 10部电影Id[63, 2107, 2610, 6471, 8388, 9442, 11353, 11584, 15159, 82675] 中，都作为crew参与的人员名单(intersect)
+
+### 8 所有电影中工作的全部crew信息（union）
 ```shell
 db.credit.aggregate([ 
         { $unwind: '$crew'},
