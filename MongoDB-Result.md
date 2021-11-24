@@ -90,19 +90,22 @@ db.ratings.aggregate(
 
 ### 4 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
 ```
+# TODO:
 db.ratings.aggregate(
 [{$match: {
  userId: 2
-}}, {$project: {
- rating: 0,
- timestamp: 0
 }}, {$lookup: {
  from: 'movies_metadata',
  localField: 'movieId',
- foreignField: '_Id',
+ foreignField: '_id',
  as: 'movie_info'
-}}, {$unwind: {
- path: '$movie_info'
+}}, {$project: {
+ metadata: {
+  $arrayElemAt: [
+   '$movie_info',
+   0
+  ]
+ }
 }}]
 )
 ```
