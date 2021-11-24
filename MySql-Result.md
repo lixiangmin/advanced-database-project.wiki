@@ -20,7 +20,7 @@ mysql -u root -p
 >  下表中的R表示测试平台CPU型号为AMD Ryzen 7 5800H(16 Threads)  
 X表示Intel Xeon Gold 6226R（32 Threads）  
 此外，Ubuntu R虚拟机平台设置为（4 Threads）  
-Docker1(cpu=1,mem=2g)为Intel i5-7300U 
+Docker1(cpu=1,mem=2g)为Intel i5-7300U  
 Docker2(cpu=1,mem=2g)为AMD R7 5800H
 
 | Table | Ubuntu R |  Windows R | Ubuntu X | Docker1| Docker2|
