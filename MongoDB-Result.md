@@ -67,6 +67,26 @@ db.movies_metadata.find({"genres":{
 
 ### 3 Select all movies with an average rating of 4.0 or higher
 i.e., 查找平均评分4.0以上的电影
+```
+db.ratings.aggregate(
+[{$group: {
+ _id: '$movieId',
+ average: {
+  $avg: '$rating'
+ }
+}}, {$match: {
+ average: {
+  $gt: 4
+ }
+}}, {$lookup: {
+ from: 'movies_metadata',
+ localField: '_id',
+ foreignField: '_id',
+ as: 'movie_info'
+}}]
+)
+```
+
 
 ### 4 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
 ### 5 出现次数最多的20个关键字所涉及的电影
