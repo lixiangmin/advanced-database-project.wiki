@@ -154,41 +154,6 @@ db.keywords.aggregate(
         _id: '$metadata'
     }}]
 )
-db.keywords.aggregate(
-    [{$unwind: {
-        path: '$keywords'
-    }}, {$group: {
-        _id: '$keywords.id',
-        sum: {$sum: 1
-              }
-    }}, {$sort: {
-        sum: -1
-    }}, {$limit: 20}, {$lookup: {
-        from: 'keywords',
-        localField: '_id',
-        foreignField: 'keywords.id',
-        as: 'data'
-    }}, {$unwind: {
-        path: '$data'
-    }}, {$addFields: {
-        movie_id: '$data.id'
-    }}, {$project: {
-        data: 0
-    }}, {$lookup: {
-        from: 'movies_metadata',
-        localField: 'movie_id',
-        foreignField: '_id',
-        as: 'movie_data'
-    }}, {$project: {
-        metadata: {$arrayElemAt: [
-            '$movie_data',
-            0
-        ]
-        }
-    }}, {$group: {
-        _id: '$metadata'
-    }}]
-)
 
 ```
 
