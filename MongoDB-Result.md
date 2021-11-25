@@ -90,7 +90,6 @@ db.ratings.aggregate(
 
 ### 4 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
 ```
-# TODO:
 db.ratings.aggregate(
 [{$match: {
  userId: 2
@@ -106,6 +105,12 @@ db.ratings.aggregate(
    0
   ]
  }
+}}, {$addFields: {
+ genere: '$metadata.genres'
+}}, {$project: {
+ genere: 1
+}}, {$unwind: {
+ path: '$genere'
 }}]
 )
 ```
