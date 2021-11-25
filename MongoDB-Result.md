@@ -111,6 +111,8 @@ db.ratings.aggregate(
  genere: 1
 }}, {$unwind: {
  path: '$genere'
+}}, {$group: {
+ _id: '$genere'
 }}]
 )
 ```
