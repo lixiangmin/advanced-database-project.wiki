@@ -69,21 +69,19 @@ db.movies_metadata.find({"genres":{
 i.e., 查找平均评分4.0以上的电影
 ```
 db.ratings.aggregate(
-[{$group: {
- _id: '$movieId',
- average: {
-  $avg: '$rating'
- }
-}}, {$match: {
- average: {
-  $gt: 4
- }
-}}, {$lookup: {
- from: 'movies_metadata',
- localField: '_id',
- foreignField: '_id',
- as: 'movie_info'
-}}]
+    [{$group: {
+        _id: '$movieId',
+        average: {$avg: '$rating'
+                  }
+    }}, {$match: {
+        average: {$gt: 4
+                  }
+    }}, {$lookup: {
+        from: 'movies_metadata',
+        localField: '_id',
+        foreignField: '_id',
+        as: 'movie_info'
+    }}]
 )
 ```
 
