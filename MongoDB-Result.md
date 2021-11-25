@@ -91,29 +91,28 @@ db.ratings.aggregate(
 ### 4 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
 ```
 db.ratings.aggregate(
-[{$match: {
- userId: 2
-}}, {$lookup: {
- from: 'movies_metadata',
- localField: 'movieId',
- foreignField: '_id',
- as: 'movie_info'
-}}, {$project: {
- metadata: {
-  $arrayElemAt: [
-   '$movie_info',
-   0
-  ]
- }
-}}, {$addFields: {
- genere: '$metadata.genres'
-}}, {$project: {
- genere: 1
-}}, {$unwind: {
- path: '$genere'
-}}, {$group: {
- _id: '$genere'
-}}]
+    [{$match: {
+        userId: 2
+    }}, {$lookup: {
+        from: 'movies_metadata',
+        localField: 'movieId',
+        foreignField: '_id',
+        as: 'movie_info'
+    }}, {$project: {
+        metadata: {$arrayElemAt: [
+            '$movie_info',
+            0
+        ]
+        }
+    }}, {$addFields: {
+        genere: '$metadata.genres'
+    }}, {$project: {
+        genere: 1
+    }}, {$unwind: {
+        path: '$genere'
+    }}, {$group: {
+        _id: '$genere'
+    }}]
 )
 ```
 
