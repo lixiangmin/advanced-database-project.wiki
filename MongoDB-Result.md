@@ -1,4 +1,4 @@
-On this page, we offer the performance evaluation of MongoDB, including CURD operation.
+On this page, we offer the performance evaluation of MongoDB, including CURD operations.
 
 # Environment
 
