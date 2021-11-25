@@ -181,11 +181,11 @@ db.credit.explain("executionStats").aggregate([
 ## Update
 ### 1 更新userId <= 23000 的所有用户评分为5.0
 ```shell
-db.ratings.update({'userId':{$lte : 23000}},{$set:{'rating':5.0}})
+db.ratings.explain("executionStats").update({'userId':{$lte : 23000}},{$set:{'rating':5.0}},false,true)
 ```
 
 ## Delete
 ### 2 删除userId <= 23000 的所有用户评分
 ```shell
-db.ratings.remove({'userId':{$lte : 23000}})
+db.ratings.explain("executionStats").remove({'userId':{$lte : 23000}},false,false)
 ```
