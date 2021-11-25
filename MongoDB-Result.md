@@ -118,6 +118,47 @@ db.ratings.aggregate(
 ```
 
 ### 5 出现次数最多的20个关键字所涉及的电影
+```
+db.ratings.aggregate(
+[{$unwind: {
+ path: '$keywords'
+}}, {$group: {
+ _id: '$keywords.id',
+ sum: {
+  $sum: 1
+ }
+}}, {$sort: {
+ sum: -1
+}}, {$limit: 20}, {$lookup: {
+ from: 'keywords',
+ localField: '_id',
+ foreignField: 'keywords.id',
+ as: 'data'
+}}, {$unwind: {
+ path: '$data'
+}}, {$addFields: {
+ movie_id: '$data.id'
+}}, {$project: {
+ data: 0
+}}, {$lookup: {
+ from: 'movies_metadata',
+ localField: 'movie_id',
+ foreignField: '_id',
+ as: 'movie_data'
+}}, {$project: {
+ metadata: {
+  $arrayElemAt: [
+   '$movie_data',
+   0
+  ]
+ }
+}}, {$group: {
+ _id: '$metadata'
+}}]
+)
+```
+
+
 ### 6 10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
 ```shell
 db.credit.explain("executionStats").aggregate([
