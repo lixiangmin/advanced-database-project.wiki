@@ -119,7 +119,7 @@ db.ratings.aggregate(
 
 ### 5 出现次数最多的20个关键字所涉及的电影
 ```
-db.ratings.aggregate(
+db.keywords.aggregate(
 [{$unwind: {
  path: '$keywords'
 }}, {$group: {
