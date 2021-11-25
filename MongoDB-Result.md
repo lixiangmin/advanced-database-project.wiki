@@ -68,7 +68,7 @@ db.movies_metadata.find({"genres":{
 ### 3 Select all movies with an average rating of 4.0 or higher
 i.e., 查找平均评分4.0以上的电影
 ```shell
-db.ratings.aggregate(
+db.ratings.explain("executionStats").aggregate(
     [{$group: {
         _id: '$movieId',
         average: {$avg: '$rating'
