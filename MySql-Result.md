@@ -171,12 +171,18 @@ FROM credits_newcrew;
     - 977ms(Docker2)
 ### 10部电影Id[63, 2107, 2610, 6471, 8388, 9442, 11353, 11584, 15159, 82675]中，都作为crew参与的人员名单(intersect)
 ```sql
-SELECT DISTINCT name,COUNT(NAME)
-FROM credits_newcrew
-WHERE credits_newid IN(
-63, 2107, 2610, 6471, 8388, 9442, 11353, 11584, 15159, 82675)
-GROUP BY name 
-HAVING COUNT(name)>9;
+SELECT name
+FROM (
+    SELECT
+	name,credits_newid
+    FROM
+	credits_newcrew
+    WHERE
+	credits_newid IN (63,2107,2610,6471,8388,9442,11353,11584,15159,82675)
+    GROUP BY name,credits_newid
+) AS temp
+GROUP BY name
+HAVING count(name) = 10;
 ```
 - Rows：1(Steve Martin)  
 - Time：
