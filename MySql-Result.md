@@ -138,7 +138,7 @@ WHERE name IN (
 ```
 - Rows：11880   
 - Time：
-    - 170ms(Windows)
+    - 229ms(Windows)
     - 190ms(Ubuntu R) 
     - 177ms(Ubuntu X)
     - 380ms(Docker1)
