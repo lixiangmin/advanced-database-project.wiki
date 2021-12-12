@@ -124,8 +124,8 @@ WHERE movies_metadataid  IN (
     - 6040ms(Docker2)
 ### 出现次数最多的20个关键字所涉及的电影
 ```sql
-SELECT DISTINCT keywordsid
-FROM keywordskeywords 
+SELECT DISTINCT m.id
+FROM keywordskeywords JOIN movies_metadata m ON m.id=keywordsid
 WHERE name IN (
     SELECT name
     FROM (
