@@ -139,7 +139,7 @@ WHERE name IN (
 - Rows：11880   
 - Time：
     - 229ms(Windows)
-    - 190ms(Ubuntu R) 
+    - 419ms(Ubuntu R) 
     - 177ms(Ubuntu X)
     - 380ms(Docker1)
     - 346ms(Docker2)
@@ -186,8 +186,8 @@ HAVING count(name) = 10;
 ```
 - Rows：1(Steve Martin)  
 - Time：
-    - 4.0ms(Windows)  
-    - 1.1ms(Ubuntu R)  
+    - 1.4ms(Windows)  
+    - 1.7ms(Ubuntu R)  
     - 2.8ms(Ubuntu X)
     - 4ms(Docker1)
     - 2.1ms(Docker2)
