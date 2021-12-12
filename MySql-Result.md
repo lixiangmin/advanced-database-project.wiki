@@ -140,9 +140,9 @@ WHERE name IN (
 - Time：
     - 229ms(Windows)
     - 419ms(Ubuntu R) 
-    - 177ms(Ubuntu X)
+    - /ms(Ubuntu X)
     - 380ms(Docker1)
-    - 346ms(Docker2)
+    - 338ms(Docker2)
 ### 10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
 ```sql
 SELECT DISTINCT name
@@ -188,7 +188,7 @@ HAVING count(name) = 10;
 - Time：
     - 1.4ms(Windows)  
     - 1.7ms(Ubuntu R)  
-    - 2.8ms(Ubuntu X)
+    - /ms(Ubuntu X)
     - 4ms(Docker1)
     - 2.1ms(Docker2)
 ## 更新测试
