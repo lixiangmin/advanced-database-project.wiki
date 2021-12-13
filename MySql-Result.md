@@ -188,7 +188,7 @@ HAVING count(name) = 10;
 - Time：
     - 1.4ms(Windows)  
     - 1.7ms(Ubuntu R)  
-    - /ms(Ubuntu X)
+    - 2.9ms(Ubuntu X)
     - 4ms(Docker1)
     - 2.1ms(Docker2)
 ## 更新测试
