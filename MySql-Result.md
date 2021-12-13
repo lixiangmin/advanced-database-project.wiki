@@ -140,7 +140,7 @@ WHERE name IN (
 - Time：
     - 229ms(Windows)
     - 419ms(Ubuntu R) 
-    - /ms(Ubuntu X)
+    - 194ms(Ubuntu X)
     - 380ms(Docker1)
     - 338ms(Docker2)
 ### 10部电影Id['862','8844','15602','31357','11862','949','11860','45325','9091','710'] 中工作的crew信息(union)
