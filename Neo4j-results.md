@@ -608,70 +608,287 @@ match p=(u:user)-[r:RANK]->() where toInteger(u.userId)<=23000 delete r;
 ## 导入优化 neo4j-admin import
 
 ### 预处理导入csv
+#### 节点csv案例
+- header：adult,budget:int,homepage,id:ID(MOVIE-ID),imdb_id,original_language,original_title,overview,popularity:float,poster_path,release_date,revenue:int,runtime:int,status,tagline,title,video,vote_average:float,vote_count:int
+> - ID: 对应节点类型的主键ID
+> - 属性类型如果不是String需指明相应类别
+> - 由于不同节点的id可能重复，需括号内指明id对应的节点类型
+- data：与header对应
+
+#### 联系csv案例
+- header：:START_ID(MOVIE-ID),:END_ID(GENRE-ID),relation
+> - START_ID: 对应源节点id
+> - END_ID: 对应被指向节点的id
+> - 由于不同节点的id可能重复，需括号内指明id对应的节点类型
+- data：与header对应
 
 ### 导入执行
 
-#### movie
+#### 单节点导入 语句 movie
 ```
 ./bin/neo4j-admin import --database=neo4j --nodes=movie=./import/movies_metadata_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
 ```
-#### cast
+- 结果
 ```
-./bin/neo4j-admin import --database=neo4j --nodes=cast=./import/casts_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
+IMPORT DONE in 2s 554ms.
+Imported:
+  45433 nodes
+  0 relationships
+  798719 properties
+Peak memory usage: 1.004GiB
 ```
-#### crew
+#### 节点+联系全局导入 语句
 ```
-./bin/neo4j-admin import --database=neo4j --nodes=crew=./import/crews_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
+./bin/neo4j-admin import --database=neo4j \
+ --nodes=movie=./import/movies_metadata_neo4j_import.csv\
+ --nodes=cast=./import/casts_neo4j_import.csv\
+ --nodes=crew=./import/crews_neo4j_import.csv\
+ --nodes=genre=./import/genres_neo4j_import.csv\
+ --nodes=keyword=./import/keywords_neo4j_import.csv\
+ --nodes=company=./import/production_companies_neo4j_import.csv\
+ --nodes=country=./import/production_countries_neo4j_import.csv\
+ --nodes=language=./import/spoken_languages_neo4j_import.csv\
+ --nodes=user=./import/user_neo4j_import.csv\
+ --relationships=act=./import/casts_relation_neo4j_import.csv\
+ --relationships=belong_to=./import/genres_relation_neo4j_import.csv\
+ --relationships=describe=./import/keywords_relation_neo4j_import.csv\
+ --relationships=product=./import/production_companies_relation_neo4j_import.csv\
+ --relationships=rank=./import/ratings_merged_neo4j_import.csv\
+ --relationships=speak=./import/spoken_languages_relation_neo4j_import.csv\
+ --relationships=work_in=./import/crews_relation_neo4j_import.csv\
+ --multiline-fields=true --skip-bad-relationships=true --skip-duplicate-nodes=true
 ```
-#### genre
+- 全节点导入结果
 ```
-./bin/neo4j-admin import --database=neo4j --nodes=genre=./import/genres_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
+IMPORT DONE in 5s 586ms.
+Imported:
+  727996 nodes
+  0 relationships
+  3647393 properties
+Peak memory usage: 1.006GiB
 ```
-#### keyword
+- 全节点+联系导入结果
 ```
-./bin/neo4j-admin import --database=neo4j --nodes=keyword=./import/keywords_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
+IMPORT DONE in 1m 12s 617ms.
+Imported:
+  727996 nodes
+  12876423 relationships
+  28002069 properties
+Peak memory usage: 1.039GiB
 ```
-#### company
+ - 结果报告示例
 ```
-./bin/neo4j-admin import --database=neo4j --nodes=company=./import/production_companies_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
-```
-#### country
-```
-./bin/neo4j-admin import --database=neo4j --nodes=country=./import/production_countries_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
-```
-#### language
-```
-./bin/neo4j-admin import --database=neo4j --nodes=language=./import/spoken_languages_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
-```
-#### user
-```
-./bin/neo4j-admin import --database=neo4j --nodes=user=./import/user_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
-```
-#### cast && movie
-```
-./bin/neo4j-admin import --database=neo4j —relationships=act=./import/casts_relation_neo4j_import.csv --multiline-fields=true --skip-bad-relationships=true
-```
-#### movie && genre
-```
-./bin/neo4j-admin import --database=neo4j —relationships=belong_to=./import/genres_relation_neo4j_import.csv --multiline-fields=true --skip-bad-relationships=true
-```
-#### movie && keyword
-```
-./bin/neo4j-admin import --database=neo4j —relationships=describe=./import/keywords_relation_neo4j_import.csv --multiline-fields=true --skip-bad-relationships=true
-```
-####  comany && movie
-```
-./bin/neo4j-admin import --database=neo4j —relationships=product=./import/production_companies_relation_neo4j_import.csv --multiline-fields=true --skip-bad-relationships=true
-```
-#### user && movie
-```
-./bin/neo4j-admin import --database=neo4j —relationships=rank=./import/ratings_merged_neo4j_import.csv --multiline-fields=true --skip-bad-relationships=true
-```
-#### language && movie
-```
-./bin/neo4j-admin import --database=neo4j —relationships=speak=./import/spoken_languages_relation_neo4j_import.csv --multiline-fields=true --skip-bad-relationships=true
-```
-#### crew && movie
-```
-./bin/neo4j-admin import --database=neo4j —relationships=work_in=./import/crews_relation_neo4j_import.csv --multiline-fields=true --skip-bad-relationships=true
+root@ee5400ede349:/var/lib/neo4j# ./bin/neo4j-admin import --database=neo4j \
+ --nodes=movie=./import/movies_metadata_neo4j_import.csv\
+ --nodes=cast=./import/casts_neo4j_import.csv\
+ --nodes=crew=./import/crews_neo4j_import.csv\
+ --nodes=genre=./import/genres_neo4j_import.csv\
+ --nodes=keyword=./import/keywords_neo4j_import.csv\
+ --nodes=company=./import/production_companies_neo4j_import.csv\
+ --nodes=country=./import/production_countries_neo4j_import.csv\
+ --nodes=language=./import/spoken_languages_neo4j_import.csv\
+ --nodes=user=./import/user_neo4j_import.csv\
+ --relationships=act=./import/casts_relation_neo4j_import.csv\
+ --relationships=belong_to=./import/genres_relation_neo4j_import.csv\
+ --relationships=describe=./import/keywords_relation_neo4j_import.csv\
+ --relationships=product=./import/production_companies_relation_neo4j_import.csv\
+ --relationships=rank=./import/ratings_merged_neo4j_import.csv\
+ --relationships=speak=./import/spoken_languages_relation_neo4j_import.csv\
+ --relationships=work_in=./import/crews_relation_neo4j_import.csv\
+ --multiline-fields=true --skip-bad-relationships=true --skip-duplicate-nodes=true
+Selecting JVM - Version:11.0.13+8, Name:OpenJDK 64-Bit Server VM, Vendor:Oracle Corporation
+Neo4j version: 4.4.0
+Importing the contents of these files into /data/databases/neo4j:
+Nodes:
+  [country]:
+  /var/lib/neo4j/./import/production_countries_neo4j_import.csv
+
+  [cast]:
+  /var/lib/neo4j/./import/casts_neo4j_import.csv
+
+  [movie]:
+  /var/lib/neo4j/./import/movies_metadata_neo4j_import.csv
+
+  [genre]:
+  /var/lib/neo4j/./import/genres_neo4j_import.csv
+
+  [language]:
+  /var/lib/neo4j/./import/spoken_languages_neo4j_import.csv
+
+  [company]:
+  /var/lib/neo4j/./import/production_companies_neo4j_import.csv
+
+  [keyword]:
+  /var/lib/neo4j/./import/keywords_neo4j_import.csv
+
+  [user]:
+  /var/lib/neo4j/./import/user_neo4j_import.csv
+
+  [crew]:
+  /var/lib/neo4j/./import/crews_neo4j_import.csv
+
+Relationships:
+  product:
+  /var/lib/neo4j/./import/production_companies_relation_neo4j_import.csv
+
+  act:
+  /var/lib/neo4j/./import/casts_relation_neo4j_import.csv
+
+  rank:
+  /var/lib/neo4j/./import/ratings_merged_neo4j_import.csv
+
+  belong_to:
+  /var/lib/neo4j/./import/genres_relation_neo4j_import.csv
+
+  speak:
+  /var/lib/neo4j/./import/spoken_languages_relation_neo4j_import.csv
+
+  work_in:
+  /var/lib/neo4j/./import/crews_relation_neo4j_import.csv
+
+  describe:
+  /var/lib/neo4j/./import/keywords_relation_neo4j_import.csv
+
+
+Available resources:
+  Total machine memory: 8.000GiB
+  Free machine memory: 5.587GiB
+  Max heap memory : 3.556GiB
+  Processors: 4
+  Configured max memory: 4.000GiB
+  High-IO: true
+
+Type normalization:
+  Property type of 'cast_id' normalized from 'int' --> 'long' in /var/lib/neo4j/./import/casts_neo4j_import.csv
+  Property type of 'gender' normalized from 'int' --> 'long' in /var/lib/neo4j/./import/casts_neo4j_import.csv
+  Property type of 'order' normalized from 'int' --> 'long' in /var/lib/neo4j/./import/casts_neo4j_import.csv
+  Property type of 'budget' normalized from 'int' --> 'long' in /var/lib/neo4j/./import/movies_metadata_neo4j_import.csv
+  Property type of 'popularity' normalized from 'float' --> 'double' in /var/lib/neo4j/./import/movies_metadata_neo4j_import.csv
+  Property type of 'revenue' normalized from 'int' --> 'long' in /var/lib/neo4j/./import/movies_metadata_neo4j_import.csv
+  Property type of 'runtime' normalized from 'int' --> 'long' in /var/lib/neo4j/./import/movies_metadata_neo4j_import.csv
+  Property type of 'vote_average' normalized from 'float' --> 'double' in /var/lib/neo4j/./import/movies_metadata_neo4j_import.csv
+  Property type of 'vote_count' normalized from 'int' --> 'long' in /var/lib/neo4j/./import/movies_metadata_neo4j_import.csv
+  Property type of 'gender' normalized from 'int' --> 'long' in /var/lib/neo4j/./import/crews_neo4j_import.csv
+  Property type of 'rating' normalized from 'float' --> 'double' in /var/lib/neo4j/./import/ratings_merged_neo4j_import.csv
+  Property type of 'timestamp' normalized from 'int' --> 'long' in /var/lib/neo4j/./import/ratings_merged_neo4j_import.csv
+
+Import starting 2021-12-14 09:57:54.324+0000
+  Estimated number of nodes: 716.29 k
+  Estimated number of node properties: 3.54 M
+  Estimated number of relationships: 31.14 M
+  Estimated number of relationship properties: 60.81 M
+  Estimated disk space usage: 2.309GiB
+  Estimated required memory usage: 1.005GiB
+
+(1/4) Node import 2021-12-14 09:57:54.337+0000
+  Estimated number of nodes: 716.29 k
+  Estimated disk space usage: 135.9MiB
+  Estimated required memory usage: 1.005GiB
+.......... .......... .......... .......... ..........   5% ∆1s 43ms
+.......... .......... .......... .......... ..........  10% ∆603ms
+.......... .......... .......... .......... ..........  15% ∆603ms
+.......... .......... .......... .......... ..........  20% ∆0ms
+.......... .......... .......... .......... ..........  25% ∆201ms
+.......... .......... .......... .......... ..........  30% ∆201ms
+.......... .......... .......... .....-.... ..........  35% ∆89ms
+.......... .......... .......... .......... ..........  40% ∆1ms
+.......... .......... .......... .......... ..........  45% ∆201ms
+.......... .......... .......... .......... ..........  50% ∆200ms
+.......... .......... .......... .......... ..........  55% ∆0ms
+.......... .......... .......... .......... ..........  60% ∆0ms
+.......... .......... .......... .......... ..........  65% ∆1ms
+.......... .......... .......... .......... ..........  70% ∆0ms
+.......... .......... .......... .......... ..........  75% ∆0ms
+.......... .......... .........- .......... ..........  80% ∆34ms
+.......... .......... .......... .......... ..........  85% ∆1ms
+.......... .......... .......... .......... ..........  90% ∆0ms
+.......... .......... .......... .......... ..........  95% ∆0ms
+.......... .......... .......... .......... .......... 100% ∆0ms
+
+Node import COMPLETED in 3s 368ms
+
+(2/4) Relationship import 2021-12-14 09:57:57.706+0000
+  Estimated number of relationships: 31.14 M
+  Estimated disk space usage: 2.177GiB
+  Estimated required memory usage: 1.006GiB
+.......... .......... .......... .......... ..........   5% ∆3s 694ms
+.......... .......... .......... .......... ..........  10% ∆3s 412ms
+.......... .......... .......... .......... ..........  15% ∆3s 3ms
+.......... .......... .......... .......... ..........  20% ∆3s 205ms
+.......... .......... .......... .......... ..........  25% ∆3s 208ms
+.......... .......... .......... .......... ..........  30% ∆3s 7ms
+.......... .......... .......... .......... ..........  35% ∆3s 209ms
+.......... .......... .......... .......... ..........  40% ∆3s 5ms
+.......... .......... .......... .......... ..........  45% ∆3s 205ms
+.......... .......... .......... .......... ..........  50% ∆3s 7ms
+.......... .......... .......... .......... ..........  55% ∆3s 203ms
+.......... .......... .......... .......... ..........  60% ∆3s 5ms
+.......... .......... .......... .......... ..........  65% ∆3s 207ms
+.......... .......... .......... .......... ..........  70% ∆3s 204ms
+.......... .......... .......... .......... ..........  75% ∆3s 8ms
+.......... .......... .......... .......... ..........  80% ∆3s 205ms
+.......... .......... .......... .......... ..........  85% ∆3s 7ms
+.......... .......... .......... .......... ..........  90% ∆1s 332ms
+.......... .......... .......... .......... ..........  95% ∆1ms
+.......... .......... .......... .......... .......... 100% ∆0ms
+
+Relationship import COMPLETED in 55s 127ms
+
+(3/4) Relationship linking 2021-12-14 09:58:52.833+0000
+  Estimated required memory usage: 1.004GiB
+.......... .......... .......... .......... ..........   5% ∆868ms
+.......... .......... .......... .......... ..........  10% ∆200ms
+.......... .......... .......... .......... ..........  15% ∆200ms
+.......... .......... .-........ .......... ..........  20% ∆436ms
+.......... .......... .......... .......... ..........  25% ∆401ms
+.......... .......... .......... .......... ..........  30% ∆400ms
+.......... .......... .......... .......... ..........  35% ∆601ms
+.......... .......... .......... .......... ..........  40% ∆401ms
+.......... .......... .......... .......... ..........  45% ∆401ms
+.......... .......... .......... .......... ..........  50% ∆400ms
+.......... .......... .......... .......... ..........  55% ∆400ms
+.-........ .......... .......... .......... ..........  60% ∆645ms
+.......... .......... .......... .......... ..........  65% ∆400ms
+.......... .......... .......... .......... ..........  70% ∆400ms
+.......... .......... .......... .......... ..........  75% ∆400ms
+.......... .......... .......... .......... ..........  80% ∆400ms
+.......... .......... .......... .......... ..........  85% ∆400ms
+.......... .......... .......... .......... ..........  90% ∆400ms
+.......... .......... .......... .......... ..........  95% ∆368ms
+.......... .......... .......... .......... .......... 100% ∆0ms
+
+Relationship linking COMPLETED in 9s 42ms
+
+(4/4) Post processing 2021-12-14 09:59:01.875+0000
+  Estimated required memory usage: 1020MiB
+...-...... .......... .......... .......... ..........   5% ∆401ms
+.......... .......... .......... .......... ..........  10% ∆1ms
+.......... .......... .......... .......... ..........  15% ∆201ms
+.......... .......... .......... .......... ..........  20% ∆0ms
+.......... .......... .......... .......... ..........  25% ∆200ms
+.......... .......... .......... .......... ..........  30% ∆0ms
+.......... .......... .......... .......... ..........  35% ∆200ms
+.......... .......... .......... .......... ..........  40% ∆0ms
+.......... .......... .......... .......... ..........  45% ∆201ms
+.......... .......... .......... .......... ..........  50% ∆0ms
+.......... .......... .......... .......... ..........  55% ∆0ms
+.......... .......... .......... .......... ..........  60% ∆200ms
+.......... .......... .......... .......... ..........  65% ∆1ms
+.......... .......... .......... .......... ..........  70% ∆0ms
+.......... .......... .......... .......... ..........  75% ∆200ms
+.......... .......... .......... .......... ..........  80% ∆0ms
+.......... .......... .......... .......... ..........  85% ∆322ms
+.......... .......... .......... .......... ..........  90% ∆1ms
+.......... .......... .......... .......... ..........  95% ∆0ms
+.......... .......... .......... .......... .......... 100% ∆0ms
+
+Post processing COMPLETED in 2s 806ms
+
+
+IMPORT DONE in 1m 12s 617ms.
+Imported:
+  727996 nodes
+  12876423 relationships
+  28002069 properties
+Peak memory usage: 1.039GiB
 ```
