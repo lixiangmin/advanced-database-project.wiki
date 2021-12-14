@@ -604,3 +604,25 @@ match p=(u:user)-[r:RANK]->() where toInteger(u.userId)<=23000 delete r;
 ```
 - ready to start consuming query after 3306 ms, results consumed after another 0 ms
 - Deleted 1017224 relationships
+
+## 导入优化 neo4j-admin import
+
+### 预处理导入csv
+
+### 导入执行
+
+#### movie
+```
+
+./bin/neo4j-admin import --database=neo4j --nodes=movie=./import/movies_metadata_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
+```
+#### cast
+```
+ 
+./bin/neo4j-admin import --database=neo4j --nodes=cast=./import/casts_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
+```
+#### crew
+```
+
+./bin/neo4j-admin import --database=neo4j --nodes=crew=./import/crews_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
+```
