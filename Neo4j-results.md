@@ -613,16 +613,65 @@ match p=(u:user)-[r:RANK]->() where toInteger(u.userId)<=23000 delete r;
 
 #### movie
 ```
-
 ./bin/neo4j-admin import --database=neo4j --nodes=movie=./import/movies_metadata_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
 ```
 #### cast
 ```
- 
 ./bin/neo4j-admin import --database=neo4j --nodes=cast=./import/casts_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
 ```
 #### crew
 ```
-
 ./bin/neo4j-admin import --database=neo4j --nodes=crew=./import/crews_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
+```
+#### genre
+```
+./bin/neo4j-admin import --database=neo4j --nodes=genre=./import/genres_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
+```
+#### keyword
+```
+./bin/neo4j-admin import --database=neo4j --nodes=keyword=./import/keywords_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
+```
+#### company
+```
+./bin/neo4j-admin import --database=neo4j --nodes=company=./import/production_companies_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
+```
+#### country
+```
+./bin/neo4j-admin import --database=neo4j --nodes=country=./import/production_countries_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
+```
+#### language
+```
+./bin/neo4j-admin import --database=neo4j --nodes=language=./import/spoken_languages_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
+```
+#### user
+```
+./bin/neo4j-admin import --database=neo4j --nodes=user=./import/user_neo4j_import.csv --multiline-fields=true --skip-duplicate-nodes=true
+```
+#### cast && movie
+```
+./bin/neo4j-admin import --database=neo4j —relationships=act=./import/casts_relation_neo4j_import.csv --multiline-fields=true --skip-bad-relationships=true
+```
+#### movie && genre
+```
+./bin/neo4j-admin import --database=neo4j —relationships=belong_to=./import/genres_relation_neo4j_import.csv --multiline-fields=true --skip-bad-relationships=true
+```
+#### movie && keyword
+```
+./bin/neo4j-admin import --database=neo4j —relationships=describe=./import/keywords_relation_neo4j_import.csv --multiline-fields=true --skip-bad-relationships=true
+```
+####  comany && movie
+```
+./bin/neo4j-admin import --database=neo4j —relationships=product=./import/production_companies_relation_neo4j_import.csv --multiline-fields=true --skip-bad-relationships=true
+```
+#### user && movie
+```
+./bin/neo4j-admin import --database=neo4j —relationships=rank=./import/ratings_merged_neo4j_import.csv --multiline-fields=true --skip-bad-relationships=true
+```
+#### language && movie
+```
+./bin/neo4j-admin import --database=neo4j —relationships=speak=./import/spoken_languages_relation_neo4j_import.csv --multiline-fields=true --skip-bad-relationships=true
+```
+#### crew && movie
+```
+./bin/neo4j-admin import --database=neo4j —relationships=work_in=./import/crews_relation_neo4j_import.csv --multiline-fields=true --skip-bad-relationships=true
 ```
