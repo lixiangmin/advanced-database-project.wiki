@@ -217,3 +217,82 @@ DELETE FROM ratings WHERE userId<=23000;
     - 43580ms(Ubuntu X)
     - 30290ms(Docker1)
     - 15980ms(Docker2)
+## 优化
+* 测试环境
+  * Docker(cpu=1, mem=2g)
+  * AMD R5 4680U
+
+* 场景5语句优化
+
+  * 语句1
+  
+    ```sql
+    SELECT DISTINCT keywordsid
+    FROM keywordskeywords 
+    WHERE id IN (
+          SELECT id
+          FROM (
+                SELECT id
+                FROM keywordskeywords 
+                GROUP BY id 
+                ORDER BY count(id) DESC  LIMIT 20
+          ) AS ORD
+    );
+    ```
+  
+  * 语句2
+  
+    ```sql
+    SELECT DISTINCT m.id
+    FROM keywordskeywords JOIN movies_metadata m ON m.id=keywordsid
+    WHERE keywordskeywords.id IN (
+          SELECT id
+          FROM (
+                SELECT id
+                FROM keywordskeywords 
+                GROUP BY id 
+                ORDER BY count(id) DESC  LIMIT 20
+      	) AS ORD 
+    );
+    ```
+  
+    
+  
+* 索引优化
+
+  ```sql
+  ALTER TABLE `movies_metadata` ADD INDEX `index_metadata_releasedate` (`release_date`) USING BTREE ;
+  ALTER TABLE `movies_metadatagenres` ADD INDEX `index_genres_name` (`name`) USING BTREE ;
+  ALTER TABLE `ratings` ADD INDEX `index_ratings_movieId_rating` (`movieId`, `rating`) USING BTREE ;
+  ALTER TABLE `ratings` ADD INDEX `index_ratings_userId` (`userId`) USING BTREE ;
+  ALTER TABLE `keywordskeywords` ADD INDEX `index_keywordskeywords_id` (`id`) USING BTREE ;
+  ```
+
+* 表引擎优化：MyISAM
+
+#### 测试结果
+
+| 场景 | 无优化  | 索引优化      | 表引擎     | 表引擎+索引优化 |
+| ---- | ------- | ------------- | ---------- | --------------- |
+| 1    | 21.4ms  | **9.156ms**   | 21.8ms     | ***8.998ms***   |
+| 2    | 46.6ms  | **42.487ms**  | **43.8ms** | ***42.2ms***    |
+| 3    | 11.385s | **4.666s**    | 11.236s    | ***4.602s***    |
+| 4    | 6.808s  | ***1.07ms***  | 6.661s     | **1.317ms**     |
+| 5    | 0.433s  | 0.284s        | 0.277s     | ***0.272s***    |
+| 6    | 1.147ms | 1.091ms       | *1.084ms*  | 1.169ms         |
+| 7    | 1.052s  | 1.031s        | 1.023s     | ***0.970s***    |
+| 8    | 2.12ms  | ***1.970ms*** | 2.460ms    | 2.151ms         |
+| 9    | 16.6s   |               | *16.2s*    |                 |
+| 10   | 16.3s   |               | *16.0s*    |                 |
+
+* 场景5：0.433s
+
+  * 语句优化1：0.115s
+  * 语句优化2：0.262s
+  * 索引+语句优化1：65.2ms
+  * 索引+语句优化2：0.823s
+  * 引擎+语句优化1：0.113s
+  * 引擎+语句优化2：0.130s
+  * 索引+引擎+语句优化1：***50.799ms***
+  * 索引+引擎+语句优化2：72.960ms
+  
