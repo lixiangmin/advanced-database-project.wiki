@@ -21,23 +21,24 @@ mysql -u root -p
 X表示Intel Xeon Gold 6226R（32 Threads）  
 此外，Ubuntu R虚拟机平台设置为（4 Threads）  
 Docker1(cpu=1,mem=2g)为Intel i5-7300U  
-Docker2(cpu=1,mem=2g)为AMD R7 5800H
+Docker2(cpu=1,mem=2g)为AMD R7 5800H  
+Docker3(cpu=1,mem=2g)为AMD R5 4680U
 
-| Table | Ubuntu R |  Windows R | Ubuntu X | Docker1| Docker2|Docker3|
-| :---- | :----: | :----: |:----: |:----: |:----: |:----: |
-| movies_metadata | 0.84s | 0.74s | 5.34s |3.96s| 0.95s |1.43s|
-| movies_metadatabelongs_to_collection |0.08s | 0.08s | 2.69s | 0.82s | 0.07s |0.72s|
-| movies_metadatagenres | 0.70s | 0.75s | 4.35s | 2.13s | 0.46s |1.13s|
-| movies_metadataproduction_companies | 0.55s | 0.58s | 4.03s | 1.60s | 0.38s |1.00s|
-| movies_metadataproduction_countries | 0.44s | 0.45s | 3.54s | 1.85s | 0.29s |0.95s|
-| movies_metadataspoken_languages| 0.43s | 0.44s | 3.50s | 1.31s | 0.29s |1.15s|
-| links | 0.18s | 0.20s | 2.40s | 0.80s | 0.10s |0.51s|
-| ratings | 1min 46.67s | 2min 0.09s | 4min 35.58s | 2min 31.06s | 1min1.63s |1min44.02s|
-| credits_new | 0.18s | 0.22s | 3.30s |0 .57s | 0.12s |0.60s|
-| credits_newcast | 5.70s | 5.53s | 24.13s | 9.96s | 4.07s |6.63s|
-| credits_newcrew | 4.36s | 4.43s | 20.88s | 5.32s | 3.27s |5.15s|
-| keywords | 0.18s | 0.22s |  3.0s | 0.93s | 0.11s |0.92s|
-| keywordskeywords | 1.13s | 1.33s | 6.65s | 1.89s| 0.76s |1.83s|
+| Table | Ubuntu R |  Windows R | Ubuntu X | Docker1| Docker2|Docker3|Docker3(MyISAM)|
+| :---- | :----: | :----: |:----: |:----: |:----: |:----: |:----: |
+| movies_metadata | 0.84s | 0.74s | 5.34s |3.96s| 0.95s |1.43s|0.27s|
+| movies_metadatabelongs_to_collection |0.08s | 0.08s | 2.69s | 0.82s | 0.07s |0.72s|0.01s|
+| movies_metadatagenres | 0.70s | 0.75s | 4.35s | 2.13s | 0.46s |1.13s|0.15s|
+| movies_metadataproduction_companies | 0.55s | 0.58s | 4.03s | 1.60s | 0.38s |1.00s|0.12s|
+| movies_metadataproduction_countries | 0.44s | 0.45s | 3.54s | 1.85s | 0.29s |0.95s|0.09s|
+| movies_metadataspoken_languages| 0.43s | 0.44s | 3.50s | 1.31s | 0.29s |1.15s|0.08s|
+| links | 0.18s | 0.20s | 2.40s | 0.80s | 0.10s |0.51s|0.05s|
+| ratings | 1min 46.67s | 2min 0.09s | 4min 35.58s | 2min 31.06s | 1min1.63s |1min44.02s|45.43s|
+| credits_new | 0.18s | 0.22s | 3.30s |0 .57s | 0.12s |0.60s|0.05s|
+| credits_newcast | 5.70s | 5.53s | 24.13s | 9.96s | 4.07s |6.63s|2.39s|
+| credits_newcrew | 4.36s | 4.43s | 20.88s | 5.32s | 3.27s |5.15s|1.14s|
+| keywords | 0.18s | 0.22s |  3.0s | 0.93s | 0.11s |0.92s|0.05s|
+| keywordskeywords | 1.13s | 1.33s | 6.65s | 1.89s| 0.76s |1.83s|0.26s|
 
 ## 查找测试
 
