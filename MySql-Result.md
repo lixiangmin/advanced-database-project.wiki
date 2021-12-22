@@ -57,7 +57,7 @@ WHERE release_date >= '2001-01-01';
     - 同上(Ubuntu R)  
     - 27ms(Ubuntu X)
     - 30ms(Docker1)
-    - 23ms(Docker2)
+    - 16ms(Docker2)
 ### 查找所有的喜剧片
 ```sql
 SELECT 
@@ -81,7 +81,7 @@ WHERE
     - 同上(Ubuntu R)  
     - 64ms(Ubuntu X)
     - 140ms(Docker1)
-    - 47ms(Docker2)
+    - 40ms(Docker2)
 ### 查找平均评分4.0以上的电影
 ```sql
 SELECT DISTINCT id
@@ -105,7 +105,7 @@ WHERE id IN (
     - 11320ms(Ubuntu R)  
     - 10340ms(Ubuntu X)
     - 21900ms(Docker1)
-    - 14120ms(Docker2)
+    - 11370ms(Docker2)
 ### 查找用户Id为2的用户喜欢评价的所有电影流派 (跨节点查询）
 ```sql
 SELECT DISTINCT name
@@ -157,7 +157,7 @@ WHERE credits_newid IN(
     - 2ms(Ubuntu R) 
     - 2ms(Ubuntu X)
     - 10ms(Docker1)
-    - 2ms(Docker2)
+    - 10ms(Docker2)
 ### 所有电影中工作的全部crew信息（union）
 ```sql
 SELECT DISTINCT name
@@ -204,7 +204,7 @@ UPDATE ratings SET rating=5.0 WHERE userId<=23000;
     - 24840ms(Ubuntu R) 
     - 43730ms(Ubuntu X)
     - 30710ms(Docker1)
-    - 17630ms(Docker2)
+    - 23260ms(Docker2)
 ## 删除测试
 ### 删除userId <= 23000 的所有用户评分
 
@@ -217,7 +217,7 @@ DELETE FROM ratings WHERE userId<=23000;
     - 21680ms(Ubuntu R) 
     - 43580ms(Ubuntu X)
     - 30290ms(Docker1)
-    - 15980ms(Docker2)
+    - 22540ms(Docker2)
 ## 优化
 * 测试环境
   * Docker(cpu=1, mem=2g)
