@@ -262,8 +262,8 @@ DELETE FROM ratings WHERE userId<=23000;
 * 索引优化
 
   ```sql
-  ALTER TABLE `movies_metadata` ADD INDEX `index_metadata_releasedate` (`release_date`) USING BTREE ;
-  ALTER TABLE `movies_metadatagenres` ADD INDEX `index_genres_name` (`name`) USING BTREE ;
+  ALTER TABLE `movies_metadata` ADD INDEX `index_metadata_releasedate` (`id`, `release_date`) USING BTREE ;
+  ALTER TABLE `movies_metadatagenres` ADD INDEX `index_genres_name` (`name`, `movies_metadataid`) USING BTREE ;
   ALTER TABLE `ratings` ADD INDEX `index_ratings_movieId_rating` (`movieId`, `rating`) USING BTREE ;
   ALTER TABLE `ratings` ADD INDEX `index_ratings_userId` (`userId`) USING BTREE ;
   ALTER TABLE `keywordskeywords` ADD INDEX `index_keywordskeywords_id` (`id`) USING BTREE ;
